@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Завидово - МБК | МПО («Народное Содружество») · Проект 3,01 → 6,55 млрд ₽</title>
+<style>
+  :root {
+    --graphite: #0f172a;
+    --graphite-2: #1e293b;
+    --deep-blue: #1e3a8a;
+    --royal-blue: #1d4ed8;
+    --steel: #334155;
+    --teal: #0f766e;
+    --bg-light: #ffffff;
+    --bg-tint: #f1f5f9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-light);
+    color: var(--text);
+    line-height: 1.56;
+    overflow-x: clip;
+  }
+
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--royal-blue);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .nav-brand { display:flex; align-items:center; gap:10px; font-weight: 700; font-size: 14px; letter-spacing: 0.3px; }
+  .nav-brand span { color: #93c5fd; }
+  .nav-links { display: flex; gap: 13px; flex-wrap: wrap; font-size: 12.5px; }
+  .nav-links a { color: #e2e8f0; text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: #93c5fd; }
+
+  .sec { padding: 44px 20px; }
+  .sec-white { background: #ffffff; }
+  .sec-tint { background: #f1f5f9; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+  .sec-dark { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #172554 100%); color: #f8fafc; }
+  .inner { max-width: 1260px; margin: 0 auto; }
+
+  /* Hero Banner */
+  .hero-wrap {
+    position: relative;
+    background: url('assets/render-hero-banner.jpg') center/cover no-repeat;
+    min-height: 460px;
+    display: flex; align-items: center;
+    padding: 48px 20px;
+    color: #fff;
+  }
+  .hero-wrap::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(95deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.78) 55%, rgba(30, 58, 138, 0.52) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 1260px; margin: 0 auto; width: 100%; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(29, 78, 216, 0.35);
+    border: 1px solid #60a5fa;
+    color: #dbeafe;
+    font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 20px;
+  }
+  .hero-content h1 { font-size: 36px; line-height: 1.15; margin-bottom: 12px; max-width: 850px; }
+  .hero-content p { font-size: 16px; color: #e2e8f0; max-width: 860px; margin-bottom: 22px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn-primary {
+    display: inline-block; background: var(--royal-blue); color: #fff;
+    padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 13.5px;
+    border: 1px solid #60a5fa; cursor: pointer;
+  }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-ghost {
+    display: inline-block; background: rgba(255,255,255,0.1); color: #fff;
+    padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 13.5px;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .kpi {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-top: 3px solid #60a5fa;
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .kpi .v { font-size: 22px; font-weight: 800; color: #fff; }
+  .kpi .l { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid var(--deep-blue); padding-bottom: 8px; margin-bottom: 16px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .sec-dark .sec-head { border-bottom-color: #60a5fa; }
+  .sec-head h2 { font-size: 23px; color: var(--graphite); }
+  .sec-dark .sec-head h2 { color: #ffffff; }
+  .sec-head .tag { font-size: 12px; font-weight: 700; color: var(--deep-blue); text-transform: uppercase; letter-spacing: 0.4px; }
+  .sec-dark .sec-head .tag { color: #93c5fd; }
+
+  .lead-prose {
+    background: #ffffff;
+    border-left: 4px solid var(--deep-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+  }
+  .sec-white .lead-prose { background: #f8fafc; }
+  .sec-dark .lead-prose { background: rgba(30, 41, 59, 0.85); color: #e2e8f0; border-left-color: #60a5fa; }
+  .sec-dark .lead-prose strong { color: #ffffff; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .sec-dark .card { background: rgba(30, 41, 59, 0.9); border-color: #334155; color: #e2e8f0; }
+  .sec-dark .card strong { color: #ffffff; }
+  a[href^="tel"] { color: inherit !important; text-decoration: none !important; }
+  .card h3 { font-size: 16px; color: var(--deep-blue); margin-bottom: 8px; }
+  .sec-dark .card h3 { color: #93c5fd; }
+  .card p { font-size: 14px; margin-bottom: 8px; }
+  .card ul { padding-left: 18px; font-size: 14px; }
+  .card li { margin-bottom: 5px; }
+
+  /* Visual Roadmap with Arrows */
+  .roadmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .roadmap-grid { grid-template-columns: 1fr; } }
+  .rm-card {
+    background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--deep-blue);
+    border-radius: 8px; padding: 16px; position: relative; box-shadow: 0 3px 10px rgba(15,23,42,0.06);
+  }
+  .rm-card.rm-key { border-top-color: var(--royal-blue); background: #eff6ff; }
+  .rm-card:not(:nth-child(3n))::after {
+    content: "→"; position: absolute; right: -18px; top: 45%;
+    font-size: 20px; font-weight: 800; color: var(--deep-blue);
+  }
+  @media (max-width: 960px) { .rm-card::after { display: none; } }
+  .rm-badge { display: inline-block; font-size: 11px; font-weight: 700; background: #e2e8f0; color: var(--graphite); padding: 2px 9px; border-radius: 12px; margin-bottom: 8px; }
+  .rm-key .rm-badge { background: #dbeafe; color: var(--deep-blue); }
+  .rm-card h4 { font-size: 15px; color: var(--graphite); margin-bottom: 6px; }
+  .rm-card p { font-size: 13.5px; color: #334155; margin-bottom: 8px; }
+  .rm-res {
+    font-size: 12.5px; font-weight: 800; color: #fff;
+    background: var(--deep-blue); padding: 6px 10px; border-radius: 6px;
+    margin-top: 8px; display: block; text-align: center; letter-spacing: 0.2px;
+  }
+
+  /* BIG EXCEL-LIKE TABLE WITH [+] EXPANDERS */
+  .table-wrap {
+    background: #fff; border: 1.5px solid #94a3b8;
+    border-radius: 8px; overflow-x: auto;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+    margin-bottom: 16px;
+  }
+  table.xl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; color: var(--text); }
+  table.xl th, table.xl td { border: 1px solid #cbd5e1; padding: 8px 9px; text-align: left; }
+  table.xl th { background: var(--graphite); color: #fff; font-weight: 700; font-size: 12.5px; }
+  table.xl tr.grp-row td { background: #f1f5f9; font-weight: 700; color: var(--graphite); font-size: 13.5px; }
+  table.xl tr.sub-row td { background: #ffffff; font-size: 12.5px; color: #334155; }
+  table.xl tr.sub-row td:first-child { padding-left: 28px; }
+  table.xl tr.total td { background: #e2e8f0; font-weight: 800; color: var(--graphite); font-size: 13.5px; }
+  table.xl tr.accent td { background: #dbeafe; font-weight: 800; color: var(--deep-blue); font-size: 14px; }
+  .num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pos { color: var(--teal); font-weight: 700; }
+  .neg { color: #991b1b; }
+  .plus-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--deep-blue); color: #fff; font-weight: 800; font-size: 12px;
+    border: none; cursor: pointer; margin-right: 8px; vertical-align: middle;
+    gap: 4px;
+  }
+  .plus-btn:hover { background: var(--royal-blue); }
+  .plus-btn .arr { display: inline-block; transition: transform 0.2s; animation: nudge 1.4s infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+
+
+  /* Gallery & Docs */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .doc-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .doc-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,0.12); }
+  .doc-card img { width: 100%; height: 185px; object-fit: cover; object-position: top; border-bottom: 1px solid #e2e8f0; }
+  .doc-card .cap { padding: 10px 12px; }
+  .doc-card .cap strong { display: block; font-size: 13px; color: var(--graphite); }
+  .doc-card .cap span { font-size: 11px; color: var(--muted); }
+
+  /* CSS GRID GANTT (like Татьяна/Хуторок with text inside bars & arrows!) */
+  .gantt-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    background: #fff; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px;
+  }
+  .btn {
+    padding: 7px 14px; border: 1px solid var(--border); background: #fff;
+    border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--steel);
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn.active { background: var(--deep-blue); color: #fff; border-color: var(--deep-blue); }
+  .btn-play { background: var(--graphite); color: #fff; border-color: var(--graphite); }
+  .btn-play:hover { background: var(--deep-blue); }
+  .live-status { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 600; color: var(--graphite); flex-wrap: wrap; }
+  .live-pill { background: #dbeafe; color: var(--deep-blue); border: 1px solid #60a5fa; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+
+  .kg-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    overflow-x: auto; box-shadow: 0 3px 10px rgba(15,23,42,0.06);
+  }
+  .kg-grid {
+    display: grid;
+    grid-template-columns: 260px repeat(12, minmax(72px, 1fr));
+    min-width: 1140px;
+  }
+  .kg-hd {
+    background: var(--graphite); color: #fff; font-size: 11.5px; font-weight: 700;
+    padding: 8px 4px; text-align: center; border-right: 1px solid #334155; border-bottom: 1px solid #334155;
+  }
+  .kg-hd.cur-q { background: var(--royal-blue); }
+  .kg-lbl {
+    padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: var(--graphite);
+    background: #f8fafc; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #e2e8f0;
+    display: flex; align-items: center; gap: 7px;
+    position: sticky; left: 0; z-index: 3;
+  }
+  .kg-lbl i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .kg-cell {
+    border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; min-height: 40px;
+  }
+  .kg-cell.cur-q { background: rgba(29, 78, 216, 0.08); }
+  .kg-bar {
+    margin: 6px 4px; border-radius: 5px; padding: 4px 8px;
+    font-size: 11.5px; font-weight: 600; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    cursor: pointer; z-index: 2; box-shadow: 0 2px 4px rgba(15,23,42,0.12);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kg-bar::after { content: "→"; font-weight: 800; opacity: 0.9; margin-left: 4px; }
+  .kg-bar.end-bar::after { content: "✓"; }
+  @keyframes pulseBar {
+    0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7); }
+    50% { box-shadow: 0 0 10px 2px rgba(29, 78, 216, 0.85); filter: brightness(1.18); }
+    100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7); }
+  }
+  .kg-bar.active-pulse { animation: pulseBar 1.1s infinite; outline: 2px solid #93c5fd; }
+
+  .g-detail {
+    margin-top: 14px;
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border: 2px solid #60a5fa;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.22);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  .acc-btn {
+    width: 100%; text-align: left; background: #fff; border: 1px solid var(--border);
+    padding: 13px 16px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    color: var(--graphite); cursor: pointer; display: flex; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .acc-btn:hover { background: #f8fafc; }
+  .acc-body { display: none; padding: 15px 16px; background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+  .acc-body.open { display: block; }
+
+  /* Graphic Cottage Lineup Cards */
+  .cottage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0 22px; }
+  .cot-card {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .cot-card:hover { transform: translateY(-3px); border-color: var(--royal-blue); }
+  .cot-card.featured { border: 2px solid var(--royal-blue); background: #f8fafc; }
+  .cot-top {
+    background: var(--graphite); color: #fff; padding: 12px 15px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cot-card.featured .cot-top { background: var(--deep-blue); }
+  .cot-top .area { font-size: 18px; font-weight: 800; }
+  .cot-top .qty { font-size: 11.5px; background: rgba(255,255,255,0.16); padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+  .cot-body { padding: 14px 15px; flex: 1; display: flex; flex-direction: column; }
+  .cot-name { font-size: 16px; font-weight: 700; color: var(--graphite); margin-bottom: 4px; }
+  .cot-price { font-size: 20px; font-weight: 800; color: var(--deep-blue); margin-bottom: 8px; }
+  .cot-specs { font-size: 13px; color: #334155; list-style: none; padding: 0; margin-bottom: 12px; flex: 1; }
+  .cot-specs li { padding: 3px 0; border-bottom: 1px dashed #e2e8f0; }
+  .cot-btn {
+    width: 100%; padding: 9px 12px; background: var(--graphite); color: #fff;
+    border: none; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .cot-card.featured .cot-btn { background: var(--royal-blue); }
+  .cot-btn:hover { filter: brightness(1.15); }
+
+  .modal {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(15, 23, 42, 0.88);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    background: #fff; border-radius: 10px; max-width: 960px; max-height: 92vh;
+    overflow: auto; padding: 18px; position: relative;
+  }
+  .modal-inner img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .modal-close {
+    position: sticky; top: 0; float: right;
+    background: var(--graphite); color: #fff; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700;
+  }
+  .plan-modal-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:12px; align-items:center; margin-bottom:14px; }
+
+  /* Выделенная плашка + панорама индивидуального проектирования */
+  .custom-arch-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+    border: 1.5px solid #3b82f6;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 12px 0 22px;
+    color: #f8fafc;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  }
+  .custom-arch-badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.25);
+    border: 1px solid #60a5fa;
+    color: #dbeafe;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .custom-arch-banner h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .custom-arch-banner p {
+    font-size: 14px;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .arch-panorama {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .arch-tile {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .arch-tile:hover { transform: translateY(-2px); border-color: #93c5fd; }
+  .arch-tile img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .arch-tile .arch-cap {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+    line-height: 1.3;
+  }
+  .arch-tile .arch-cap span {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #93c5fd;
+    margin-top: 2px;
+  }
+
+  /* Мобильная адаптация (телефоны и узкие планшеты) */
+  @media (max-width: 768px) {
+    .nav { padding: 9px 14px; gap: 8px; }
+    .nav-brand { font-size: 12.5px; }
+    .nav-links {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      width: 100%;
+      gap: 12px;
+      padding-bottom: 2px;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; flex-shrink: 0; font-size: 12px; }
+
+    .hero-wrap {
+      min-height: auto;
+      padding: 0;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      display: block;
+    }
+    .hero-wrap::before {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 210px;
+      background:
+        linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.05) 60%, rgba(15,23,42,0.92) 100%),
+        url('assets/render-hero-banner.jpg') center/cover no-repeat;
+    }
+    .hero-content { padding: 14px 14px 22px; }
+    .hero-brand-row { gap: 10px !important; margin-bottom: 10px !important; }
+    .hero-brand-row img { width: 42px !important; height: 42px !important; }
+    .hero-badge { font-size: 10.5px; padding: 4px 10px; line-height: 1.35; }
+    .hero-content h1 { font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+    .hero-content p { font-size: 13px; line-height: 1.45; margin-bottom: 14px; color: #cbd5e1; }
+    .hero-actions { flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; padding: 10px 14px; font-size: 13px; }
+
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi { padding: 9px 10px; border-top-width: 2px; background: rgba(30, 41, 59, 0.78); }
+    .kpi .v { font-size: 15px; line-height: 1.2; }
+    .kpi .l { font-size: 10.5px; line-height: 1.3; margin-top: 3px; }
+
+    .sec { padding: 28px 14px; }
+    .sec-head h2 { font-size: 19px; line-height: 1.25; }
+    .lead-prose { padding: 12px 14px; font-size: 13.5px; }
+
+    .grid-3, .grid-2, .cottage-grid { grid-template-columns: 1fr; gap: 12px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { padding: 14px; }
+    .doc-card img { height: 175px !important; }
+
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    table.xl { font-size: 12px; }
+    table.xl th, table.xl td { padding: 6px 7px; }
+    table.xl th:first-child, table.xl td:first-child {
+      position: sticky; left: 0; z-index: 2;
+      min-width: 155px !important; max-width: 175px;
+      white-space: normal;
+      box-shadow: 2px 0 5px rgba(15,23,42,0.08);
+    }
+    table.xl th:first-child { background: var(--graphite); }
+    table.xl tr.grp-row td:first-child { background: #f1f5f9; }
+    table.xl tr.sub-row td:first-child { background: #ffffff; padding-left: 16px; }
+    table.xl tr.total td:first-child { background: #e2e8f0; }
+    table.xl tr.accent td:first-child { background: #dbeafe; }
+
+    .gantt-controls { padding: 10px 12px; }
+    .live-status { font-size: 12px; gap: 8px; }
+    .kg-box { -webkit-overflow-scrolling: touch; }
+    .kg-grid { grid-template-columns: 136px repeat(12, minmax(60px, 1fr)); min-width: 860px; }
+    .kg-lbl { font-size: 11px; padding: 6px 7px; line-height: 1.25; }
+    .kg-bar { font-size: 10.5px; padding: 3px 6px; margin: 5px 3px; }
+    .g-detail { padding: 12px 14px; font-size: 13px; }
+    .g-detail .btn { width: 100%; text-align: center; }
+
+    .modal { padding: 8px; }
+    .modal-inner { width: 100%; max-height: 92vh; padding: 14px; border-radius: 8px; }
+    .plan-modal-grid { grid-template-columns: 1fr; }
+    .custom-arch-banner { padding: 15px 14px; margin: 10px 0 18px; }
+    .custom-arch-banner h3 { font-size: 17px; }
+    .custom-arch-banner p { font-size: 13px; }
+    .arch-panorama {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      gap: 10px;
+      padding-bottom: 4px;
+    }
+    .arch-tile { flex: 0 0 78%; scroll-snap-align: start; }
+    .arch-tile img { height: 150px; }
+    .acc-btn { padding: 11px 12px; font-size: 13px; }
+  }
+  @media (max-width: 460px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+
+  .print-only-roadmap { display: none; }
+
+  /* Полномасштабная печать / экспорт всего проекта в PDF со всеми раскрытыми таблицами */
+  @media print {
+    @page { size: A4 landscape; margin: 7mm 9mm; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #fff !important; font-size: 13px !important; line-height: 1.45 !important; overflow: visible !important; }
+    .nav, .hero-actions, .gantt-controls, .cot-btn, .plus-btn, .modal, .no-print { display: none !important; }
+
+    .hero-wrap { min-height: auto !important; padding: 24px 20px !important; display: flex !important; break-inside: avoid; }
+    .hero-wrap::before { position: absolute !important; inset: 0 !important; height: auto !important; }
+    .hero-content h1 { font-size: 26px !important; margin-bottom: 10px !important; }
+    .hero-content p { font-size: 14px !important; margin-bottom: 16px !important; }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; }
+    .kpi { padding: 10px 12px !important; break-inside: avoid; }
+    .kpi .v { font-size: 18px !important; }
+    .kpi .l { font-size: 11px !important; }
+
+    .sec { padding: 16px 12px !important; }
+    .sec-head { margin-bottom: 10px !important; break-after: avoid !important; page-break-after: avoid !important; }
+    .sec-head h2 { font-size: 18px !important; }
+    .lead-prose { font-size: 13px !important; padding: 11px 14px !important; margin-bottom: 12px !important; }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; margin-bottom: 12px !important; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; margin-bottom: 12px !important; }
+    .cottage-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; margin: 10px 0 !important; }
+    .custom-arch-banner { padding: 14px 16px !important; margin: 10px 0 14px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+    .custom-arch-banner h3 { font-size: 16px !important; }
+    .custom-arch-banner p { font-size: 12px !important; margin-bottom: 10px !important; }
+    .arch-panorama { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; overflow: visible !important; }
+    .arch-tile { flex: none !important; width: auto !important; }
+    .arch-tile img { height: 115px !important; }
+    .arch-tile .arch-cap { font-size: 10.5px !important; padding: 6px 8px !important; }
+    .roadmap-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+    .rm-card::after { display: block !important; }
+    .gallery { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; }
+    .doc-card img { height: 150px !important; object-position: center !important; }
+    #infra { break-before: page !important; page-break-before: always !important; }
+    #infra .doc-card img { height: 215px !important; object-fit: cover !important; object-position: center !important; }
+
+    .card { padding: 13px 14px !important; }
+    .card h3 { font-size: 15px !important; margin-bottom: 6px !important; }
+    .card p, .card li { font-size: 12.5px !important; line-height: 1.42 !important; }
+    .cot-name { font-size: 15px !important; }
+    .cot-price { font-size: 18px !important; }
+    .cot-specs { font-size: 12px !important; }
+    .rm-card { padding: 13px !important; }
+    .rm-card h4 { font-size: 14.5px !important; }
+    .rm-card p { font-size: 12.5px !important; }
+
+    #mpo { break-inside: avoid !important; page-break-inside: avoid !important; }
+    #finplan { break-before: page !important; page-break-before: always !important; }
+    #gantt { break-before: page !important; page-break-before: always !important; break-inside: avoid !important; }
+
+    .card, .rm-card, .cot-card, .doc-card, .lead-prose, .print-rm-item, tr {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .table-wrap, .kg-box { overflow: visible !important; box-shadow: none !important; border: 1px solid #94a3b8 !important; }
+    table.xl { min-width: 0 !important; width: 100% !important; font-size: 11px !important; }
+    table.xl th, table.xl td { padding: 5px 7px !important; position: static !important; max-width: none !important; min-width: 0 !important; box-shadow: none !important; }
+    table.xl th { font-size: 11px !important; }
+    table.xl thead { display: table-header-group; }
+
+    #finplan table.xl { font-size: 10px !important; }
+    #finplan table.xl th, #finplan table.xl td { padding: 4px 5px !important; }
+    #finplan table.xl th:first-child, #finplan table.xl td:first-child { min-width: 215px !important; font-size: 10.5px !important; }
+    #finplan table.xl tr.grp-row td { font-size: 10.5px !important; }
+    #finplan table.xl tr.total td, #finplan table.xl tr.accent td { font-size: 10.5px !important; }
+
+    .sub-row { display: table-row !important; }
+    .acc-body { display: block !important; }
+
+    .kg-grid { min-width: 0 !important; width: 100% !important; grid-template-columns: 195px repeat(12, 1fr) !important; }
+    .kg-lbl { position: static !important; font-size: 10.5px !important; padding: 6px 7px !important; line-height: 1.25 !important; }
+    .kg-hd { font-size: 10.5px !important; padding: 6px 3px !important; }
+    .kg-cell { min-height: 36px !important; }
+    .kg-bar { font-size: 9.5px !important; padding: 4px 5px !important; white-space: normal !important; line-height: 1.2 !important; animation: none !important; outline: none !important; }
+    .g-detail { padding: 10px 14px !important; font-size: 12.5px !important; margin-top: 10px !important; }
+
+    .print-only-roadmap { display: block !important; margin-top: 14px; }
+    .print-rm-item {
+      background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a;
+      border-radius: 6px; padding: 11px 14px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.45;
+    }
+    .print-rm-item h4 { font-size: 14px; color: #1e3a8a; margin-bottom: 5px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <img src="assets/emblem-mpo.jpg" alt="Эмблема МПО Народное Содружество" style="width:32px; height:32px; border-radius:50%; object-fit:cover; border:1.5px solid #93c5fd; background:#fff;">
+    <span>МПО («НАРОДНОЕ СОДРУЖЕСТВО») · <span>ЗАВИДОВО - МБК</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#story">Дома и Мастер-план</a>
+    <a href="#mpo">Шаг 0-1 · МПО</a>
+    <a href="#infra">Шаг 2 · Коммуникации</a>
+    <a href="#builders">Шаг 3 · 540 участков и СРО</a>
+    <a href="#spa">Шаг 4 · СПА-кластер</a>
+    <a href="#finplan">Финплан (40+ строк)</a>
+    <a href="#gantt">Гант (авто)</a>
+    <a href="#docs">Документы</a>
+    <a href="#summary">Вывод</a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<header class="hero-wrap">
+  <div class="hero-content">
+    <div class="hero-brand-row" style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
+      <img src="assets/emblem-mpo.jpg" alt="Эмблема МПО Народное Содружество" style="width:62px; height:62px; border-radius:50%; object-fit:cover; border:2px solid #93c5fd; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+      <div class="hero-badge">МПО («НАРОДНОЕ СОДРУЖЕСТВО») · ОГРН 1097746346268 · ИНН 7701840995 · ЗАВИДОВО</div>
+    </div>
+    <h1>Загородный жилищно-курортный кластер «Завидово - Перхурово»</h1>
+    <p>Комплексный строительно-инвестиционный проект под управлением МПО («Народное Содружество») на 36 месяцев (2027-2029): 540 размежёванных участков (95,63 га) для постоянного проживания и отдыха, 525 коттеджей по технологии МБК, детский сад на 80 мест, торговый центр, банный СПА-комплекс с тёплым бассейном, 20 эко-шале у воды и водно-зимний прокат</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#finplan">Открыть большой Финансовый план (3 года)</a>
+      <a class="btn-ghost" href="assets/Zavidovo-MBK-Finmodel.xlsx" download>⬇ Скачать оригинал Excel (.xlsx)</a>
+      <a class="btn-ghost" href="assets/Zavidovo-MBK-Prezentaciya.pdf" download="Завидово-МБК-Полный-Проект.pdf">📄 Скачать весь проект в PDF</a>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="v">3 008,21 млн ₽</div>
+        <div class="l">Бюджет входа (1,497 млрд земля + 1,512 млрд сети, СПА и старт)</div>
+      </div>
+      <div class="kpi">
+        <div class="v">6 552,00 млн ₽</div>
+        <div class="l">Совокупная выручка за 3 года (525 домов + СПА + ТЦ)</div>
+      </div>
+      <div class="kpi">
+        <div class="v">+1 212,74 млн ₽</div>
+        <div class="l">Чистая прибыль проекта сверх 3,01 млрд (делится по контракту с МПО)</div>
+      </div>
+      <div class="kpi">
+        <div class="v">540 участков</div>
+        <div class="l">95,63 га (земли населённых пунктов) под управлением МПО</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1. ОБЗОР ПРОЕКТА, 540 УЧАСТКОВ И КОТТЕДЖИ (WHITE) -->
+<section class="sec sec-white" id="story">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>1. Обзор проекта: 540 участков, линейка коттеджей и реалии Завидово</h2>
+      <span class="tag">На чём базируемся</span>
+    </div>
+    <div class="lead-prose">
+      <strong>Суть и обоснование проекта:</strong> мы берём готовый размежёванный массив из <strong>540 участков</strong> (95,6297 га, земли населённых пунктов) в границах д. Перхурово (кластер «Большое Завидово»). Вместо затяжного кирпичного строительства применяем заводскую технологию <strong>Модульно-Балочных Конструкций (МБК)</strong> с выпуском 1 дома за неделю и строим полноценный жилищно-курортный кластер с централизованными сетями (свет 2,15 МВт, 3 скважины, газ, дороги, ЛОС), детским садом на 80 мест, торговым центром и банным СПА-комплексом у воды
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>540 участков: структура массива</h3>
+        <p>По 540 выпискам ЕГРН и Приложению № 1 массив нарезан на 525 жилых наделов (средний размер 14,73 сотки), 14 участков под СПА, туризм, детсад и торговый центр (:1377, :1439 и береговые участки) и единый участок под улично-дорожную сеть (:1442 на 14,77 га)</p>
+        <p>На площадке уже есть договор энергоснабжения № 69132901 с МРСК «Тверьэнерго» на КТП 160 кВА (139 кВт) и согласованный проект переноса ВЛ-10 кВ</p>
+      </div>
+      <div class="card">
+        <h3>Модульно-балочная технология (МБК)</h3>
+        <p>Домокомплекты производятся на ЧПУ из влагостойкой берёзовой фанеры класса Е 0,5 (18-25 мм) с целлюлозным утеплителем. Технология не шаблонная: из панелей МБК собираются здания <strong>любой конфигурации и этажности (до 6 этажей)</strong> с любой внешней облицовкой (брус, скандинавский планкен, камень, фасадные панели)</p>
+        <p>Отсутствие усадки позволяет сдавать дом по индивидуальному проекту с тёплым полом и ЛОС за <strong>2-3 недели</strong> после сборки каркаса</p>
+      </div>
+      <div class="card">
+        <h3>Реалии локации и окружение</h3>
+        <p>Массив граничит с рекой <strong>Рукавец</strong> и находится в 600 м от <strong>Азарниковского водохранилища</strong>. В 12-15 минутах - трасса <strong>М-11 «Нева»</strong>, будущая станция <strong>ВСМ «Новая Тверь»</strong> и резиденция «Русь»</p>
+        <p>Мы не строим гигантский санаторий у малой реки, а делаем камерный <strong>СПА-комплекс с тёплым бассейном, 20 эко-шале и прокатом скутеров/снегоходов</strong> - именно это даёт максимальную отдачу и поднимает цену всех 525 коттеджей</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; color:#0f172a; margin: 8px 0 10px;">Генеральный 3D мастер-план застройки 95,63 га (540 участков)</h3>
+    <div style="margin-bottom: 22px; border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1; cursor: pointer; box-shadow: 0 6px 18px rgba(15,23,42,0.1);" onclick="openModal('assets/render-masterplan.jpg', '3D Мастер-план застройки 95,63 га (540 участков у р. Рукавец)')">
+      <img src="assets/render-masterplan.jpg" alt="3D Мастер-план Завидово 95,63 га" style="width: 100%; max-height: 440px; object-fit: cover; display: block;">
+    </div>
+
+    <div class="custom-arch-banner">
+      <div class="custom-arch-badge">Индивидуальное проектирование · Любая архитектура и до 6 этажей</div>
+      <h3>Не шаблонные коробки: на каркасе МБК строится дом любой архитектуры и этажности</h3>
+      <p>Деревянно-панельный силовой каркас МБК на станках ЧПУ (при широких пролётах с усилением стальными балками) не ограничивает форму здания. Внешняя облицовка может быть любой: от тёплого бруса и скандинавской доски до крупноформатного керамогранита, фасадного камня и композитных панелей. Ниже показан архитектурный диапазон индивидуальных проектов под заказ, а под ним - наша расчётная линейка из 525 домов</p>
+      <div class="arch-panorama">
+        <div class="arch-tile" onclick="openModal('assets/arch-custom-1.jpg', 'Индивидуальный проект: двухсветный витражный атриум и облицовка под мрамор (пример возможностей МБК)')">
+          <img src="assets/arch-custom-1.jpg" alt="Индивидуальный проект с атриумом">
+          <div class="arch-cap">Двухсветный атриум и керамогранит<span>Индивидуальный проект на базе МБК</span></div>
+        </div>
+        <div class="arch-tile" onclick="openModal('assets/arch-custom-2.jpg', 'Индивидуальный проект: криволинейные козырьки, термодерево и тёплая подсветка (пример возможностей МБК)')">
+          <img src="assets/arch-custom-2.jpg" alt="Резиденция с криволинейными козырьками">
+          <div class="arch-cap">Криволинейные козырьки и термодерево<span>Авторская архитектура под заказ</span></div>
+        </div>
+        <div class="arch-tile" onclick="openModal('assets/arch-custom-3.jpg', 'Индивидуальный проект: многоуровневая консольная геометрия и композитные панели (пример возможностей МБК)')">
+          <img src="assets/arch-custom-3.jpg" alt="Консольная геометрия из композита">
+          <div class="arch-cap">Консольная геометрия и композит<span>Любая сложность формы и до 6 эт.</span></div>
+        </div>
+        <div class="arch-tile" onclick="openModal('assets/arch-custom-4.jpg', 'Индивидуальный проект: панорамное остекление и террасная зона с очагом (пример возможностей МБК)')">
+          <img src="assets/arch-custom-4.jpg" alt="Панорамные витражи и терраса">
+          <div class="arch-cap">Панорамные витражи и терраса<span>Адаптация планировки под ТЗ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; color:#0f172a; margin: 4px 0 6px;">Базовая линейка коттеджей МБК в финансовой модели (525 домов · расчёт 3,01 → 6,55 млрд ₽)</h3>
+    <p style="font-size:13.5px; color:#475569; margin-bottom:12px;"><em>Примечание: на карточках ниже показаны 4 базовых ориентира по площади, бюджету и примерному внешнему виду. Конфигурация комнат, этажность и фасад каждого дома могут меняться по индивидуальному проекту</em></p>
+    <div class="cottage-grid">
+      <div class="cot-card">
+        <div class="cot-top"><span class="area">65 м2</span><span class="qty">90 домов</span></div>
+        <img src="assets/render-house-65.jpg?v=3" alt="Коттедж Компакт 65 м2" style="width:100%; height:165px; object-fit:cover; display:block; border-bottom:1px solid #cbd5e1;">
+        <div class="cot-body">
+          <div class="cot-name">«Компакт 65»</div>
+          <div style="font-size:11.5px; color:#475569; font-weight:600;">Примерная рыночная стоимость:</div>
+          <div class="cot-price">~8 400 000 ₽</div>
+          <ul class="cot-specs">
+            <li>• Кухня-гостиная 21 м2 + 2 спальни</li>
+            <li>• Терраса 12 м2, санузел, котельная</li>
+            <li>• Заводской цикл: <strong>5 дней</strong></li>
+            <li>• Участок 12-15 соток + все сети</li>
+          </ul>
+          <button class="cot-btn" onclick="openPlanModal('65')">📐 Посмотреть планировку</button>
+        </div>
+      </div>
+      <div class="cot-card featured">
+        <div class="cot-top"><span class="area">96 м2</span><span class="qty">260 домов · Хит</span></div>
+        <img src="assets/render-cottage.jpg?v=3" alt="Коттедж Стандарт 96 м2" style="width:100%; height:165px; object-fit:cover; display:block; border-bottom:1px solid #cbd5e1;">
+        <div class="cot-body">
+          <div class="cot-name">«Стандарт 96»</div>
+          <div style="font-size:11.5px; color:#475569; font-weight:600;">Примерная рыночная стоимость:</div>
+          <div class="cot-price">~10 600 000 ₽</div>
+          <ul class="cot-specs">
+            <li>• Кухня-гостиная 23,4 м2 + 2 спальни</li>
+            <li>• Терраса 15,4 м2, котельная 7,6 м2</li>
+            <li>• Заводской цикл: <strong>7 дней (1 нед.)</strong></li>
+            <li>• Участок 15 соток + все сети</li>
+          </ul>
+          <button class="cot-btn" onclick="openPlanModal('96')">📐 Посмотреть планировку</button>
+        </div>
+      </div>
+      <div class="cot-card">
+        <div class="cot-top"><span class="area">130 м2</span><span class="qty">125 домов</span></div>
+        <img src="assets/render-house-130.jpg?v=3" alt="Коттедж Семейный 130 м2" style="width:100%; height:165px; object-fit:cover; display:block; border-bottom:1px solid #cbd5e1;">
+        <div class="cot-body">
+          <div class="cot-name">«Семейный 130»</div>
+          <div style="font-size:11.5px; color:#475569; font-weight:600;">Примерная рыночная стоимость:</div>
+          <div class="cot-price">~13 800 000 ₽</div>
+          <ul class="cot-specs">
+            <li>• Кухня-гостиная 34 м2 + 3 спальни</li>
+            <li>• 2 санузла, гардеробная, терраса 20 м2</li>
+            <li>• Заводской цикл: <strong>10 дней</strong></li>
+            <li>• Участок 15-18 соток + все сети</li>
+          </ul>
+          <button class="cot-btn" onclick="openPlanModal('130')">📐 Посмотреть планировку</button>
+        </div>
+      </div>
+      <div class="cot-card">
+        <div class="cot-top"><span class="area">160 м2</span><span class="qty">50 домов · У воды</span></div>
+        <img src="assets/render-house-160.jpg" alt="Коттедж Видовой 160 м2" style="width:100%; height:165px; object-fit:cover; display:block; border-bottom:1px solid #cbd5e1;">
+        <div class="cot-body">
+          <div class="cot-name">«Видовой у воды 160»</div>
+          <div style="font-size:11.5px; color:#475569; font-weight:600;">Примерная рыночная стоимость:</div>
+          <div class="cot-price">~17 500 000 ₽</div>
+          <ul class="cot-specs">
+            <li>• Гостиная со вторым светом 42 м2</li>
+            <li>• 4 спальни, 2 с/у, сауна, терраса 26 м2</li>
+            <li>• Заводской цикл: <strong>12 дней</strong></li>
+            <li>• Первая линия у р. Рукавец (20+ сот.)</li>
+          </ul>
+          <button class="cot-btn" onclick="openPlanModal('160')">📐 Посмотреть планировку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ШАГ № 0 И ШАГ № 1: МПО И ЗЕМЛЯ + ОБОСНОВАНИЕ ЦЕНЫ (DARK + WHITE) -->
+<section class="sec sec-dark" id="mpo">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>2. Шаг № 0 и Шаг № 1: Вход в МПО («Народное Содружество») и возврат пая за землю</h2>
+      <span class="tag">ОГРН 1097746346268 · ИНН 7701840995</span>
+    </div>
+    <div style="background:#fff; border-radius:8px; padding:12px 18px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <img src="assets/mpo-blank-header.png" alt="Официальный бланк МПО Народное Содружество" style="max-height:84px; max-width:100%; width:auto; height:auto; display:block;">
+      <div style="font-size:13.5px; color:#334155; max-width:540px;">
+        <strong style="color:#0f172a;">Управляющая структура проекта:</strong><br>
+        Международное Потребительское Общество «Народное Содружество»<br>
+        ОГРН 1097746346268 · ИНН 7701840995 · КПП 770101001
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="card">
+        <h3>Шаг № 0 · Вступление пайщика и передача 540 участков</h3>
+        <p>Всем процессом и реализацией проекта управляет <strong>МПО («Народное Содружество»)</strong>. Собственник земли (Соколов А.Н.) вступает в пайщики МПО и оформляет все 540 земельных участков (95,6297 га) в качестве паевого взноса в эквиваленте оценочной рыночной стоимости <strong>1 496 660 971 ₽</strong> (156,5 тыс. ₽/сотка)</p>
+      </div>
+      <div class="card">
+        <h3>Шаг № 1 · Возврат ранее полученного пая</h3>
+        <p>При запуске проекта пайщику возвращается стоимость земли в размере <strong>1 496 660 971 ₽</strong> как возврат ранее полученного пая. Весь массив из 540 участков переходит в проект под прокладку коммуникаций и поэтапную застройку</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white" id="compare">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>Обоснование рыночной стоимости земли: сравнительный анализ Завидово</h2>
+      <span class="tag">Обоснование стоимости земли</span>
+    </div>
+    <div class="lead-prose">
+      Стоимость неразмежёванных полей в д. Перхурово варьируется от 30 до 50 тыс. ₽/сотка, но наш массив уже размежёван на 540 КН, относится к землям населённых пунктов и имеет договор с МРСК. По данным ЦИАН, Домклик и Авито стоимость земли в организованных посёлках кластера Завидово варьируется от 100 до 180 тыс. ₽/сотка
+    </div>
+    <div class="table-wrap" style="min-width:auto;">
+      <table class="xl" style="min-width:700px;">
+        <thead><tr><th>Сегмент / Аналог в локации</th><th class="num">Цена сотки, ₽</th><th class="num">Готовый дом 96-100 м2, ₽</th><th>Статус и инфраструктура</th><th>Вывод для проекта</th></tr></thead>
+        <tbody>
+          <tr><td>1. Неразмежёванное поле в Перхурово</td><td class="num">30 000 - 50 000</td><td class="num">-</td><td>Без дорог, без ТУ на 2 МВт, без соцобъектов</td><td>Уровень кадастра (42,3 тыс./сот.)</td></tr>
+          <tr><td>2. Организованные посёлки кластера «Завидово»</td><td class="num">100 000 - 180 000</td><td class="num">8 500 000 - 11 500 000</td><td>Свет, газ, охрана, дороги, близость к М-11</td><td><strong>Наша оценка: 156,5 тыс./сот. (1,497 млрд ₽)</strong></td></tr>
+          <tr><td>3. Первая линия Волги / Radisson Zavidovo</td><td class="num">220 000 - 380 000</td><td class="num">18 000 000 - 32 000 000</td><td>Отели 25-45 тыс./сут, яхт-клуб, гольф</td><td>Премиум-сегмент</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ШАГ № 2: ИНЖЕНЕРНЫЕ КОММУНИКАЦИИ (TINT) -->
+<section class="sec sec-tint" id="infra">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>3. Шаг № 2: Инженерные коммуникации и параллельный заказ конструкций</h2>
+      <span class="tag">Электроэнергия → Вода → ЛОС → Газ → Дороги → ДОО/ТЦ</span>
+    </div>
+    <div class="lead-prose">
+      После оформления земли запускается этап прокладки всех коммуникаций (дома без централизованных сетей в проект не закладываются). <strong>Электроэнергия идёт первой строкой:</strong> расширяем имеющиеся 139 кВт до 2,15 МВт, затем бурим 3 скважины, монтируем ЛОС, проводим газ и дороги. <strong>Параллельно с началом сетевых работ размещается заказ на производство инженерных конструкций МБК</strong>
+    </div>
+    <div class="table-wrap" style="min-width:auto;">
+      <table class="xl" style="min-width:760px;">
+        <thead><tr><th>№ и Система</th><th>Исходный факт и расчёт</th><th>Состав работ и подрядчик (СРО)</th><th class="num">Бюджет, ₽</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Электроэнергия</strong></td><td>Факт: КТП 160 кВА (139 кВт, дог. № 69132901). Нужно: <strong>2,15 МВт</strong></td><td>ТУ МРСК на +2,0 МВт, 5 БКТП по 400 кВА, кабель ВЛ/КЛ-10 кВ, уличная сеть 0,4 кВ, освещение</td><td class="num">148 400 000</td></tr>
+          <tr><td><strong>2. Водоснабжение (ВЗУ)</strong></td><td>Расчётная нагрузка 450-550 м3/сут (525 домов + СПА + ДОО)</td><td>Бурение 3 артезианских скважин на уч. :1439, ВЗУ со станцией водоподготовки, магистральный водопровод, гидранты</td><td class="num">112 650 000</td></tr>
+          <tr><td><strong>3. Канализация (ЛОС)</strong></td><td>Водоохранная зона р. Рукавец</td><td>Индивидуальные герметичные биостанции ЛОС для каждого дома (в смете дома) + локальные ЛОС для ДОО, ТЦ и СПА</td><td class="num">Вкл. в стройку</td></tr>
+          <tr><td><strong>4. Газоснабжение</strong></td><td>Магистральный газ проходит рядом с массивом</td><td>ТУ на техприсоединение, 2 ГРПШ и распределительный газопровод среднего/низкого давления</td><td class="num">94 200 000</td></tr>
+          <tr><td><strong>5. Дороги, КПП и периметр</strong></td><td>Участок КН :1442 (14,77 га) под УДС (~13 км)</td><td>Отсыпка и уплотнение 13 км дорог, кюветы, въездная группа с КПП, шлагбаумы, забор по периметру</td><td class="num">164 500 000</td></tr>
+          <tr><td><strong>6. Детсад (80 м.) и ТЦ (800 м2)</strong></td><td>Участок :1377 (1,11 га) по нормам РНГП, СП 252, СанПиН и 273-ФЗ</td><td>Капитальное 2-эт. здание ДОО 950 м2 (монолит/газобетон, класс С0, 64,5 млн) + оснащение, пищеблок, СанПиН/МЧС и лицензия (22,0 млн) + ТЦ (металлокаркас, витражи, кафе, 52,2 млн) + ПИР/ППТ/ВРИ (38,4 млн)</td><td class="num">177 100 000</td></tr>
+          <tr class="total"><td colspan="3">ИТОГО КОММУНИКАЦИИ, ДОРОГИ, СОЦБЛОК И ТЦ</td><td class="num">696 850 000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px; margin-bottom:0;">
+      <div class="doc-card" onclick="openModal('assets/render-kindergarten.jpg?v=2', 'Детский сад на 80 мест (950 м2, монолит и газобетон, участок 0,35 га, КН :1377)')">
+        <img src="assets/render-kindergarten.jpg?v=2" alt="Детский сад на 80 мест" style="height:240px; object-position:center;">
+        <div class="cap"><strong>Детский сад на 80 мест (950 м2, монолит)</strong><span>Капитальное 2-этажное здание (класс С0 по СП 252) с игровыми площадками 0,35 га</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/render-shopping-center.jpg?v=2', 'Торгово-сервисный центр с маркетом, аптекой и кафе (800 м2, металлокаркас и витражи, КН :1377)')">
+        <img src="assets/render-shopping-center.jpg?v=2" alt="Торговый центр 800 м2" style="height:240px; object-position:center;">
+        <div class="cap"><strong>Торгово-сервисный центр и кафе (800 м2)</strong><span>Современный ритейл-павильон из стекла и керамогранита: маркет, аптека, кофейня и парковка</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ШАГ № 3: ПОЭТАПНАЯ ЗАСТРОЙКА 540 УЧАСТКОВ, СРО И СРОКИ КАЖДОГО КОТТЕДЖА (WHITE) -->
+<section class="sec sec-white" id="builders">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>4. Шаг № 3: Поэтапная застройка 540 участков, договор СРО, фундаменты и сроки</h2>
+      <span class="tag">Какие участки в каком этапе · Кто копает, ставит фундамент и собирает</span>
+    </div>
+    <div class="lead-prose">
+      <strong>Договор с генподрядчиком (СРО) и организация работ:</strong> все строительные работы ведут компании с действующим допуском СРО. Земляные работы (копка траншей под сети, котлованы под ВЗУ и септики) выполняют механизированные бригады. <strong>Фундамент под конструкцию МБК обязателен</strong> - применяется свайно-винтовой или буронабивной ж/б фундамент с обвязкой, который монтируется с опережением на 2 недели до прихода панелей с завода
+    </div>
+
+    <h3 style="font-size:17px; color:#0f172a; margin: 6px 0 8px;">Поэтапное освоение всех 540 земельных участков (по кадастровым номерам)</h3>
+    <div class="table-wrap" style="min-width:auto; margin-bottom:20px;">
+      <table class="xl" style="min-width:740px;">
+        <thead><tr><th>Этап застройки</th><th>Кадастровые номера (КН 69:10:0000027:...)</th><th class="num">Участков</th><th>Что строится в этом этапе</th><th>Срок</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Очередь 1А (Шоу + старт)</strong></td><td>:965 - :1029 (въездная зона)</td><td class="num">65</td><td>10 шоу-домов + 55 коттеджей (15 Компакт, 30 Стандарт, 10 Семейный)</td><td>Кв.2-3 2027</td></tr>
+          <tr><td><strong>Очередь 1Б (Центр)</strong></td><td>:1030 - :1144 (центральный квартал)</td><td class="num">115</td><td>25 Компакт 65 + 60 Стандарт 96 + 30 Семейный 130</td><td>Кв.4 2027 - Кв.1 2028</td></tr>
+          <tr><td><strong>Очередь 2 (Восток/Север)</strong></td><td>:1145 - :1319 (основной массив)</td><td class="num">175</td><td>30 Компакт 65 + 95 Стандарт 96 + 50 Семейный 130 (с оборота продаж)</td><td>Кв.2-4 2028</td></tr>
+          <tr><td><strong>Очередь 3 (Берег/Финиш)</strong></td><td>:1320 - :1376, :1378 - :1438, :1440 - :1504</td><td class="num">170</td><td>20 Компакт + 75 Стандарт + 35 Семейный + <strong>50 Видовых 160 у воды</strong></td><td>Кв.1-4 2029</td></tr>
+          <tr><td><strong>Инфраструктура и СПА</strong></td><td>:1377 (ДОО+ТЦ), :1439 (ВЗУ), :1442 (УДС) + 12 берег.</td><td class="num">15</td><td>13 км дорог, ВЗУ (3 скв.), детсад 80 м., ТЦ 800 м2, СПА-центр и 20 шале</td><td>Кв.2 27 - Кв.4 28</td></tr>
+          <tr class="total"><td>ИТОГО ПО МАССИВУ</td><td>Единый контур 95,6297 га</td><td class="num">540</td><td>525 жилых коттеджей + 15 участков инфраструктуры и СПА</td><td>36 месяцев</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:17px; color:#0f172a; margin: 12px 0 8px;">Параметры и сроки строительства по каждому формату коттеджа</h3>
+    <div class="table-wrap" style="min-width:auto;">
+      <table class="xl" style="min-width:720px;">
+        <thead><tr><th>Формат коттеджа</th><th class="num">Площадь</th><th class="num">Завод МБК</th><th class="num">Фундамент (сваи)</th><th class="num">Сборка каркаса</th><th class="num">Инженерия и Вайтбокс+</th><th class="num">Итого цикл дома</th><th class="num">Кол-во</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. «Компакт 65»</strong></td><td class="num">65 м2</td><td class="num">5 дней</td><td class="num">2 дня</td><td class="num">12 дней</td><td class="num">7 дней</td><td class="num"><strong>26 дней</strong></td><td class="num">90 шт.</td></tr>
+          <tr><td><strong>2. «Стандарт 96»</strong></td><td class="num">96 м2</td><td class="num">7 дней (1 нед.)</td><td class="num">2 дня</td><td class="num">14 дней</td><td class="num">10 дней</td><td class="num"><strong>33 дня</strong></td><td class="num">260 шт.</td></tr>
+          <tr><td><strong>3. «Семейный 130»</strong></td><td class="num">130 м2</td><td class="num">10 дней</td><td class="num">3 дня</td><td class="num">17 дней</td><td class="num">10 дней</td><td class="num"><strong>40 дней</strong></td><td class="num">125 шт.</td></tr>
+          <tr><td><strong>4. «Видовой у воды 160»</strong></td><td class="num">160 м2</td><td class="num">12 дней</td><td class="num">3 дня</td><td class="num">20 дней</td><td class="num">13 дней</td><td class="num"><strong>48 дней</strong></td><td class="num">50 шт.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ШАГ № 4 (ВИШЕНКА НА ТОРТЕ): БАННЫЙ СПА-КОМПЛЕКС И ЕГО ЭКОНОМИКА (TINT) -->
+<section class="sec sec-tint" id="spa">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>5. Шаг № 4: Банный СПА-комплекс с бассейном и его экономика</h2>
+      <span class="tag">Усиливает уникальность и ценность всего проекта</span>
+    </div>
+    <div class="lead-prose">
+      После запуска сетей и развёртывания застройки коттеджей у воды возводится <strong>банный СПА-комплекс с тёплым открытым бассейном, прокатом техники и 20 эко-шале</strong>. Этот объект превращает посёлок в уникальный жилищно-курортный кластер, поднимает цену каждого из 525 домов на +15-20% и сам приносит 278 млн ₽ выручки
+    </div>
+
+    <div class="grid-2" style="align-items: center;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.1);" onclick="openModal('assets/render-spa.jpg', 'Банный СПА-комплекс у воды с тёплым бассейном, чанами, пирсом, скутерами и шале')">
+          <img src="assets/render-spa.jpg" alt="Банный СПА-комплекс" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+        </div>
+        <div style="border-radius: 10px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.1);" onclick="openModal('assets/render-cafe-spa.jpg', 'Ресторан и кафе-лаунж с панорамной террасой у СПА-центра и р. Рукавец')">
+          <img src="assets/render-cafe-spa.jpg" alt="Кафе и ресторанная зона у СПА" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+        </div>
+      </div>
+      <div class="table-wrap" style="min-width:auto; margin-bottom:0;">
+        <table class="xl" style="min-width:420px;">
+          <thead><tr><th>Экономика СПА-кластера (отдельный расчёт)</th><th class="num">Сумма, ₽</th></tr></thead>
+          <tbody>
+            <tr><td>CAPEX: Здание банного СПА (650 м2: парные, хаммам, тёплый бассейн, чаны, ресторан и кафе-лаунж)</td><td class="num neg">-58 000 000</td></tr>
+            <tr><td>CAPEX: Пирс на р. Рукавец + скутеры, водные лыжи, сапы, снегоходы, падел</td><td class="num neg">-14 500 000</td></tr>
+            <tr><td>CAPEX: 20 модульных эко-шале у воды (65 м2 под ключ)</td><td class="num neg">-77 000 000</td></tr>
+            <tr class="total"><td>Итого инвестиции в СПА-кластер</td><td class="num neg">-149 500 000</td></tr>
+            <tr><td>Выручка: Операционная аренда шале (12-18 тыс./сут), СПА, ресторана/кафе и проката (2028-2029)</td><td class="num pos">+62 000 000</td></tr>
+            <tr><td>Выручка: Капитализация / продажа СПА-комплекса как ГАБ (в 2029 г.)</td><td class="num pos">+216 000 000</td></tr>
+            <tr class="accent"><td>Прямая прибыль СПА-кластера (плюс +15-20% к цене 525 домов)</td><td class="num pos">+128 500 000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. БОЛЬШОЙ 40+ СТРОЧНЫЙ ФИНАНСОВЫЙ ПЛАН НА 3 ГОДА И ПРОДАЖИ (WHITE) -->
+<section class="sec sec-white" id="finplan">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>6. Подробный финансовый план на 3 года (по этапам, разделам и кварталам)</h2>
+      <span class="tag">Все доходы, земля, сети, стройка, СПА, ФОТ и итоги</span>
+    </div>
+
+    <div class="lead-prose">
+      Ниже представлен полный поквартальный финансовый план проекта на 36 месяцев (2027-2029, млн ₽) - от земли, инженерных коммуникаций и поэтапной застройки 540 размежёванных участков до ввода СПА-комплекса, детского сада, эксплуатации и итогового денежного потока
+    </div>
+
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn" onclick="toggleAllGroups(false)">[-] Свернуть в 8 блоков</button>
+        <button class="btn active" onclick="toggleAllGroups(true)">[+] Развернуть все строки</button>
+        <a class="btn" style="background:#0f172a; color:#fff; border-color:#0f172a; text-decoration:none;" href="assets/Zavidovo-MBK-Prezentaciya.pdf" download="Завидово-МБК-Полный-Проект.pdf">📄 Скачать всё в PDF (все строки раскрыты)</a>
+        <span style="font-size:12.5px; color:#1e3a8a; font-weight:600;">Нажимайте на синие кнопки со стрелкой слева от разделов, чтобы сворачивать/разворачивать статьи</span>
+      </div>
+      <a class="btn-primary" href="assets/Zavidovo-MBK-Finmodel.xlsx" download>⬇ Скачать оригинал Excel (.xlsx)</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="xl" id="finExcelTable">
+        <thead>
+          <tr>
+            <th style="min-width:295px;">Раздел / Статья финансового плана (млн ₽)</th>
+            <th class="num">Кв1 27</th><th class="num">Кв2 27</th><th class="num">Кв3 27</th><th class="num">Кв4 27</th>
+            <th class="num">Кв1 28</th><th class="num">Кв2 28</th><th class="num">Кв3 28</th><th class="num">Кв4 28</th>
+            <th class="num">Кв1 29</th><th class="num">Кв2 29</th><th class="num">Кв3 29</th><th class="num">Кв4 29</th>
+            <th class="num">ИТОГО 3 Г.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="accent"><td>0. ПОСТУПЛЕНИЕ ИНВЕСТИЦИЙ В КАССУ ПРОЕКТА (на старте)</td><td class="num pos">+3 008,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num pos"><strong>+3 008,2</strong></td></tr>
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-land', this)"><span class="arr">▼</span>-</button>1. ЗЕМЛЯ И ОФОРМЛЕНИЕ (Шаг 0, Шаг 1, ПИР)</td><td class="num neg">-1 510,9</td><td class="num neg">-24,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num neg"><strong>-1 535,1</strong></td></tr>
+          <tr class="sub-row g-land"><td>1.1. Возврат пая за 540 участков (95,63 га, Шаг 1)</td><td class="num">-1 496,7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-1 496,7</td></tr>
+          <tr class="sub-row g-land"><td>1.2. Топосъёмка, геология, гидрогеология (95,63 га)</td><td class="num">-14,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-14,2</td></tr>
+          <tr class="sub-row g-land"><td>1.3. Проект планировки и межевания (ППТ/ПМТ)</td><td class="num">0</td><td class="num">-16,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-16,2</td></tr>
+          <tr class="sub-row g-land"><td>1.4. Смена ВРИ 15 уч. (СПА, ДОО, ТЦ, УДС :1442)</td><td class="num">0</td><td class="num">-8,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-8,0</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-net', this)"><span class="arr">▼</span>-</button>2. ИНЖЕНЕРНЫЕ КОММУНИКАЦИИ И ДОРОГИ (Шаг 2)</td><td class="num neg">-18,4</td><td class="num neg">-65,0</td><td class="num neg">-145,0</td><td class="num neg">-140,0</td><td class="num neg">-95,0</td><td class="num neg">-56,4</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num neg"><strong>-519,8</strong></td></tr>
+          <tr class="sub-row g-net"><td>2.1. Электроэнергия: ТУ +2,0 МВт и переоформление 139 кВт</td><td class="num">-18,4</td><td class="num">-10,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-28,4</td></tr>
+          <tr class="sub-row g-net"><td>2.2. Электроэнергия: 5 БКТП 400 кВА, ВЛ/КЛ-10 кВ, сеть 0,4 кВ</td><td class="num">0</td><td class="num">-15,0</td><td class="num">-45,0</td><td class="num">-35,0</td><td class="num">-25,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-120,0</td></tr>
+          <tr class="sub-row g-net"><td>2.3. Водоснабжение: 3 артезианские скважины + ВЗУ</td><td class="num">0</td><td class="num">-20,0</td><td class="num">-35,0</td><td class="num">-15,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-70,0</td></tr>
+          <tr class="sub-row g-net"><td>2.4. Водоснабжение: магистральный водопровод и гидранты</td><td class="num">0</td><td class="num">0</td><td class="num">-15,0</td><td class="num">-20,0</td><td class="num">-7,7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-42,7</td></tr>
+          <tr class="sub-row g-net"><td>2.5. Газоснабжение: ТУ, 2 ГРПШ и распредгазопровод</td><td class="num">0</td><td class="num">-5,0</td><td class="num">-15,0</td><td class="num">-30,0</td><td class="num">-25,0</td><td class="num">-19,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-94,2</td></tr>
+          <tr class="sub-row g-net"><td>2.6. Дороги (13 км на уч. :1442), кюветы и ливнёвка</td><td class="num">0</td><td class="num">-15,0</td><td class="num">-30,0</td><td class="num">-30,0</td><td class="num">-30,0</td><td class="num">-29,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-134,5</td></tr>
+          <tr class="sub-row g-net"><td>2.7. Въездная группа, КПП, периметр, уличное освещение</td><td class="num">0</td><td class="num">0</td><td class="num">-5,0</td><td class="num">-10,0</td><td class="num">-7,3</td><td class="num">-7,7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-30,0</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-soc', this)"><span class="arr">▼</span>-</button>3. СОЦИАЛЬНАЯ И ТОРГОВАЯ ИНФРАСТРУКТУРА</td><td class="num">0</td><td class="num">0</td><td class="num neg">-20,0</td><td class="num neg">-30,0</td><td class="num neg">-35,0</td><td class="num neg">-35,0</td><td class="num neg">-18,7</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num neg"><strong>-138,7</strong></td></tr>
+          <tr class="sub-row g-soc"><td>3.1.1. Детский сад (80 мест): монолитно-каркасное здание 950 м2, площадки 0,35 га</td><td class="num">0</td><td class="num">0</td><td class="num">-10,0</td><td class="num">-20,0</td><td class="num">-20,0</td><td class="num">-14,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-64,5</td></tr>
+          <tr class="sub-row g-soc"><td>3.1.2. Организация ДОО: пищеблок, мебель, СанПиН/МЧС, лицензия 273-ФЗ, штат</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-5,0</td><td class="num">-5,5</td><td class="num">-11,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-22,0</td></tr>
+          <tr class="sub-row g-soc"><td>3.2. Торгово-сервисный центр + кафе (800 м2, металлокаркас и витражи)</td><td class="num">0</td><td class="num">0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-15,0</td><td class="num">-7,2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-52,2</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-bld', this)"><span class="arr">▼</span>-</button>4. СТРОИТЕЛЬСТВО 525 КОТТЕДЖЕЙ МБК (Шаг 3)</td><td class="num">0</td><td class="num neg">-49,0</td><td class="num neg">-120,0</td><td class="num neg">-210,0</td><td class="num neg">-280,0</td><td class="num neg">-310,0</td><td class="num neg">-330,0</td><td class="num neg">-325,0</td><td class="num neg">-300,0</td><td class="num neg">-285,0</td><td class="num neg">-285,0</td><td class="num neg">-292,3</td><td class="num neg"><strong>-2 786,3</strong></td></tr>
+          <tr class="sub-row g-bld"><td>4.1. Пилотные 10 шоу-домов (выставочная улица)</td><td class="num">0</td><td class="num">-49,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-49,0</td></tr>
+          <tr class="sub-row g-bld"><td>4.2. Коттеджи «Компакт 65» (90 шт.: сваи + МБК + ЛОС)</td><td class="num">0</td><td class="num">0</td><td class="num">-20,0</td><td class="num">-30,0</td><td class="num">-35,0</td><td class="num">-40,0</td><td class="num">-40,0</td><td class="num">-40,0</td><td class="num">-35,0</td><td class="num">-30,0</td><td class="num">-30,0</td><td class="num">-28,5</td><td class="num">-328,5</td></tr>
+          <tr class="sub-row g-bld"><td>4.3. Коттеджи «Стандарт 96» (260 шт.: сваи + МБК + ЛОС)</td><td class="num">0</td><td class="num">0</td><td class="num">-55,0</td><td class="num">-100,0</td><td class="num">-130,0</td><td class="num">-145,0</td><td class="num">-150,0</td><td class="num">-150,0</td><td class="num">-140,0</td><td class="num">-135,0</td><td class="num">-135,0</td><td class="num">-134,0</td><td class="num">-1 274,0</td></tr>
+          <tr class="sub-row g-bld"><td>4.4. Коттеджи «Семейный 130» (125 шт.: сваи + МБК + ЛОС)</td><td class="num">0</td><td class="num">0</td><td class="num">-30,0</td><td class="num">-55,0</td><td class="num">-80,0</td><td class="num">-85,0</td><td class="num">-95,0</td><td class="num">-90,0</td><td class="num">-85,0</td><td class="num">-85,0</td><td class="num">-85,0</td><td class="num">-84,8</td><td class="num">-793,8</td></tr>
+          <tr class="sub-row g-bld"><td>4.5. Коттеджи «Видовой 160» (50 шт.: сваи + МБК + ЛОС)</td><td class="num">0</td><td class="num">0</td><td class="num">-15,0</td><td class="num">-25,0</td><td class="num">-35,0</td><td class="num">-40,0</td><td class="num">-45,0</td><td class="num">-45,0</td><td class="num">-40,0</td><td class="num">-35,0</td><td class="num">-35,0</td><td class="num">-45,0</td><td class="num">-390,0</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-spa', this)"><span class="arr">▼</span>-</button>5. БАННЫЙ СПА-КОМПЛЕКС, БАССЕЙН И 20 ШАЛЕ (Шаг 4)</td><td class="num">0</td><td class="num">0</td><td class="num neg">-35,0</td><td class="num neg">-65,0</td><td class="num neg">-49,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num neg"><strong>-149,5</strong></td></tr>
+          <tr class="sub-row g-spa"><td>5.1. Здание банного СПА (650 м2), ресторан/кафе и тёплый бассейн</td><td class="num">0</td><td class="num">0</td><td class="num">-15,0</td><td class="num">-25,0</td><td class="num">-18,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-58,0</td></tr>
+          <tr class="sub-row g-spa"><td>5.2. Пирс, скутеры, водные лыжи, сапы, снегоходы, падел</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-5,0</td><td class="num">-9,5</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-14,5</td></tr>
+          <tr class="sub-row g-spa"><td>5.3. 20 модульных эко-шале у воды (65 м2 под ключ)</td><td class="num">0</td><td class="num">0</td><td class="num">-20,0</td><td class="num">-35,0</td><td class="num">-22,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">-77,0</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-opex', this)"><span class="arr">▼</span>-</button>6. ЭКСПЛУАТАЦИЯ, УПРАВЛЕНИЕ, ФОТ И МАРКЕТИНГ</td><td class="num neg">-12,0</td><td class="num neg">-14,0</td><td class="num neg">-18,0</td><td class="num neg">-20,0</td><td class="num neg">-20,0</td><td class="num neg">-20,0</td><td class="num neg">-20,0</td><td class="num neg">-20,0</td><td class="num neg">-20,0</td><td class="num neg">-19,0</td><td class="num neg">-15,0</td><td class="num neg">-12,0</td><td class="num neg"><strong>-210,0</strong></td></tr>
+          <tr class="sub-row g-opex"><td>6.1. Руководитель проекта, ГИП, Юрист и инженеры ПТО</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,5</td><td class="num">-4,0</td><td class="num">-3,5</td><td class="num">-3,0</td><td class="num">-2,5</td><td class="num">-49,0</td></tr>
+          <tr class="sub-row g-opex"><td>6.2. Отдел продаж (РОП + 4 брокера) и ипотечный сервис</td><td class="num">-1,0</td><td class="num">-1,5</td><td class="num">-2,5</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-2,5</td><td class="num">-2,0</td><td class="num">-1,5</td><td class="num">-29,0</td></tr>
+          <tr class="sub-row g-opex"><td>6.3. Маркетинг, реклама (Москва/Тверь), 3D-туры и шоу-рум</td><td class="num">-5,5</td><td class="num">-6,5</td><td class="num">-9,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-10,0</td><td class="num">-7,0</td><td class="num">-5,0</td><td class="num">-103,0</td></tr>
+          <tr class="sub-row g-opex"><td>6.4. Эксплуатация посёлка, КПП, охрана и уборка дорог до УК</td><td class="num">-1,0</td><td class="num">-1,5</td><td class="num">-2,0</td><td class="num">-2,5</td><td class="num">-2,5</td><td class="num">-2,5</td><td class="num">-2,5</td><td class="num">-2,5</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-3,0</td><td class="num">-29,0</td></tr>
+
+          <tr class="grp-row"><td><button class="plus-btn" onclick="toggleGroup('g-rev', this)"><span class="arr">▼</span>-</button>7. ПОСТУПЛЕНИЯ: ПРОДАЖА 525 ДОМОВ + СПА + ТЦ</td><td class="num">0</td><td class="num">0</td><td class="num pos">209,0</td><td class="num pos">407,0</td><td class="num pos">612,0</td><td class="num pos">744,0</td><td class="num pos">812,0</td><td class="num pos">825,0</td><td class="num pos">778,0</td><td class="num pos">752,0</td><td class="num pos">706,0</td><td class="num pos">707,0</td><td class="num pos"><strong>6 552,0</strong></td></tr>
+          <tr class="sub-row g-rev"><td>7.1. Продажа коттеджей «Компакт 65» (90 шт. × 8,40 млн ₽)</td><td class="num">0</td><td class="num">0</td><td class="num">33,6</td><td class="num">58,8</td><td class="num">75,6</td><td class="num">84,0</td><td class="num">92,4</td><td class="num">92,4</td><td class="num">84,0</td><td class="num">84,0</td><td class="num">75,6</td><td class="num">75,6</td><td class="num">756,0</td></tr>
+          <tr class="sub-row g-rev"><td>7.2. Продажа коттеджей «Стандарт 96» (260 шт. × 10,60 млн ₽)</td><td class="num">0</td><td class="num">0</td><td class="num">95,4</td><td class="num">190,8</td><td class="num">275,6</td><td class="num">318,0</td><td class="num">339,2</td><td class="num">339,2</td><td class="num">328,6</td><td class="num">318,0</td><td class="num">275,6</td><td class="num">275,6</td><td class="num">2 756,0</td></tr>
+          <tr class="sub-row g-rev"><td>7.3. Продажа коттеджей «Семейный 130» (125 шт. × 13,80 млн ₽)</td><td class="num">0</td><td class="num">0</td><td class="num">55,2</td><td class="num">110,4</td><td class="num">165,6</td><td class="num">193,2</td><td class="num">207,0</td><td class="num">207,0</td><td class="num">207,0</td><td class="num">193,2</td><td class="num">193,2</td><td class="num">193,2</td><td class="num">1 725,0</td></tr>
+          <tr class="sub-row g-rev"><td>7.4. Продажа коттеджей «Видовой 160» (50 шт. × 17,50 млн ₽)</td><td class="num">0</td><td class="num">0</td><td class="num">24,8</td><td class="num">47,0</td><td class="num">70,0</td><td class="num">105,0</td><td class="num">105,0</td><td class="num">105,0</td><td class="num">105,0</td><td class="num">105,0</td><td class="num">104,1</td><td class="num">104,1</td><td class="num">875,0</td></tr>
+          <tr class="sub-row g-rev"><td>7.5. Банный СПА, 20 шале и прокат (аренда 62м + ГАБ 216м)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">15,2</td><td class="num">28,8</td><td class="num">48,4</td><td class="num">56,4</td><td class="num">33,4</td><td class="num">31,8</td><td class="num">32,5</td><td class="num">31,5</td><td class="num">278,0</td></tr>
+          <tr class="sub-row g-rev"><td>7.6. ТЦ + кафе 800 м2 (аренда + продажа ГАБ)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">10,0</td><td class="num">15,0</td><td class="num">20,0</td><td class="num">25,0</td><td class="num">20,0</td><td class="num">20,0</td><td class="num">25,0</td><td class="num">27,0</td><td class="num">162,0</td></tr>
+
+          <tr class="total"><td>8. ДВИЖЕНИЕ ДЕНЕГ ЗА КВАРТАЛ (Инвестиции + Выручка - Все расходы)</td><td class="num pos">+1 466,9</td><td class="num neg">-152,2</td><td class="num neg">-129,0</td><td class="num neg">-58,0</td><td class="num pos">+127,5</td><td class="num pos">+322,6</td><td class="num pos">+443,3</td><td class="num pos">+480,0</td><td class="num pos">+458,0</td><td class="num pos">+448,0</td><td class="num pos">+406,0</td><td class="num pos">+407,8</td><td class="num pos">+4 220,9</td></tr>
+          <tr class="accent"><td>9. ОСТАТОК В КАССЕ ПРОЕКТА (на конец квартала, без кассовых разрывов)</td><td class="num pos">1 466,9</td><td class="num pos">1 314,7</td><td class="num pos">1 185,7</td><td class="num pos">1 127,7</td><td class="num pos">1 255,2</td><td class="num pos">1 577,8</td><td class="num pos">2 021,1</td><td class="num pos">2 501,1</td><td class="num pos">2 959,1</td><td class="num pos">3 407,1</td><td class="num pos">3 813,1</td><td class="num pos">4 220,9</td><td class="num pos">3 008,2 тело + 1 212,7 прибыль</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. СХЕМАТИЧНАЯ ДИНАМИЧНАЯ ДОРОЖНАЯ КАРТА И ГАНТ (TINT) -->
+<section class="sec sec-tint" id="roadmap">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>7. Схематичная Дорожная карта и живой Гант по этапам (2027-2029)</h2>
+      <span class="tag">После всех расчётов - визуальный маршрут со стрелками</span>
+    </div>
+    <div class="lead-prose">
+      После обоснования земли, сетей, поэтапной застройки 540 участков, СРО-подрядчиков, СПА-кластера и подробного финансового плана весь 36-месячный проект сводится в единую Дорожную карту и автоматически анимированный Гант
+    </div>
+    <div class="roadmap-grid">
+      <div class="rm-card">
+        <span class="rm-badge">Шаг 0 - Шаг 1 · Кв.1 2027</span>
+        <h4>Вход в МПО и возврат пая</h4>
+        <p>Вступление собственника в пайщики МПО («Народное Содружество»), передача 540 участков как пая, возврат пая (1 496,66 млн ₽). Старт геологии и заявки на +2 МВт</p>
+        <div class="rm-res">Веха: 540 КН в МПО, заявка 2 МВт</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(1)">📖 Открыть подробнее</button>
+      </div>
+      <div class="rm-card">
+        <span class="rm-badge">Шаг 2 · Кв.2-3 2027</span>
+        <h4>Коммуникации и заказ МБК</h4>
+        <p>ППТ, ВРИ 15 уч., 3 скважины ВЗУ, 5 БКТП, 13 км дорог, газ. Параллельно - заказ инженерных конструкций на заводе МБК и 10 шоу-домов</p>
+        <div class="rm-res">Веха: сети, дороги, 10 шоу-домов</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(2)">📖 Открыть подробнее</button>
+      </div>
+      <div class="rm-card rm-key">
+        <span class="rm-badge">Шаг 3 · Кв.3 2027 - Кв.4 2028</span>
+        <h4>Очереди 1А, 1Б и 2 (355 участков)</h4>
+        <p>СРО-бригады ставят свайные фундаменты и собирают дома по КН :965 - :1319. Открыты продажи (100%, ипотека, рассрочка, МПО)</p>
+        <div class="rm-res">Веха: 355 домов в работе и продаже</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(3)">📖 Открыть подробнее</button>
+      </div>
+      <div class="rm-card rm-key">
+        <span class="rm-badge">Шаг 4 · Кв.1-2 2028</span>
+        <h4>СПА-комплекс, ресторан/кафе и бассейн</h4>
+        <p>Открытие банного СПА (650 м2) с тёплым открытым бассейном, рестораном-кафе у воды, чанами, пирсом со скутерами/снегоходами и 20 эко-шале</p>
+        <div class="rm-res">Веха: работающий СПА-курорт</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(4)">📖 Открыть подробнее</button>
+      </div>
+      <div class="rm-card">
+        <span class="rm-badge">Этап 5 · Кв.3 2028 - Кв.1 2029</span>
+        <h4>Ввод и лицензирование ДОО (80 м.) и ТЦ</h4>
+        <p>Сдача ТЦ с кафе (800 м2), оснащение пищеблока ДОО (950 м2), заключения СанПиН и МЧС, получение образовательной лицензии по 273-ФЗ и запуск</p>
+        <div class="rm-res">Веха: лицензия ДОО и запуск ТЦ</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(5)">📖 Открыть подробнее</button>
+      </div>
+      <div class="rm-card rm-key">
+        <span class="rm-badge">Финиш · Кв.1-4 2029</span>
+        <h4>Очередь 3 (170 уч.) и +1,213 млрд ₽</h4>
+        <p>Застройка прибрежных участков (:1320 - :1504, вкл. 50 видовых 160 м2), продажа всех 525 домов и ГАБ. Выручка 6,552 млрд ₽</p>
+        <div class="rm-res">Веха: +1,213 млрд ₽ прибыли, ROI +40,3%</div>
+        <button class="cot-btn" style="margin-top:10px;" onclick="openRoadmapModal(6)">📖 Открыть подробнее</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px; border-left:4px solid var(--deep-blue);">
+      <h3>Старт и механика продаж коттеджей (через ~6 месяцев после запуска, с Кв.3 2027)</h3>
+      <p>Параллельно с прокладкой коммуникаций и поэтапной застройкой первых очередей, после монтажа 10 шоу-домов открываются продажи покупателям любым удобным способом: <strong>1) Прямая покупка (100% оплата)</strong> по стандартному ДКП; <strong>2) Банковская ипотека</strong> (семейная, сельская, стандартная); <strong>3) Рассрочка от застройщика и целевые программы МПО («Народное Содружество»)</strong></p>
+    </div>
+    <div id="printRoadmapFull" class="print-only-roadmap"></div>
+  </div>
+</section>
+
+<!-- 8. ГАНТ КАК У ТАТЬЯНЫ (Сплошные полосы с текстом внутри и автобегунком) (WHITE) -->
+<section class="sec sec-white" id="gantt">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>8. План-график по Ганту на 3 года (поэтапно 540 участков · 12 кварталов)</h2>
+      <span class="tag">Автоматический бегунок по кварталам</span>
+    </div>
+
+    <div class="gantt-controls">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-play" id="playBtn" onclick="togglePlay()">⏸ Пауза</button>
+        <span style="font-size:13px; color:#475569; align-self:center;">Бегунок идёт автоматически · нажмите на любую полосу для деталей</span>
+      </div>
+      <div class="live-status">
+        <span class="live-pill" id="liveQuarterPill">Кв.1 2027 (Мес. 1-3)</span>
+        <span id="liveStats">Введено домов: 0 / 525 · Выручка: 0 млн ₽</span>
+      </div>
+    </div>
+
+    <div class="kg-box">
+      <div class="kg-grid" id="kg-gantt"></div>
+    </div>
+    <div class="g-detail" id="gDetail">
+      <span>👆 <strong>Нажмите на любую полосу Ганта выше</strong>, чтобы развернуть подробное описание всего периода, кадастровые номера участков, подрядчиков и расчёты</span>
+      <span style="background:rgba(255,255,255,0.18); padding:4px 12px; border-radius:20px; font-size:12.5px;">Интерактивный план 2027-2029</span>
+    </div>
+  </div>
+</section>
+<!-- 9. РАЗВОРАЧИВАЕМЫЕ ДОКУМЕНТЫ (TINT) -->
+<section class="sec sec-tint" id="docs">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>9. Исходные документы и доказательная база</h2>
+      <span class="tag">Сканы, сертификаты, акты МРСК, реестр 540 КН</span>
+    </div>
+    <div class="gallery" style="margin-bottom: 18px;">
+      <div class="doc-card" onclick="openModal('assets/cert-mbk.png', 'Сертификат соответствия МБК № РОСС RU.МЛ10.Н01363')">
+        <img src="assets/cert-mbk.png" alt="Сертификат МБК">
+        <div class="cap"><strong>Сертификат МБК (жилые и ДОО)</strong><span>РОСС RU.МЛ10.Н01363 до 13.04.2028</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/cert-plitvud.png', 'Сертификат производителя фанеры ООО «Плитвуд»')">
+        <img src="assets/cert-plitvud.png" alt="Сертификат Плитвуд">
+        <div class="cap"><strong>Сертификат ООО «Плитвуд»</strong><span>Вологодская берёзовая фанера до 2028</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/elec-139kw.png', 'Перечень точек поставки электроэнергии № 69132901')">
+        <img src="assets/elec-139kw.png" alt="Договор МРСК 139 кВт">
+        <div class="cap"><strong>Акт МРСК: 139 кВт (КТП 160 кВА)</strong><span>Договор № 69132901 от 01.04.2014</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/mbk-house-96.png', 'Паспорт базового коттеджа МБК 96 м2')">
+        <img src="assets/mbk-house-96.png" alt="Паспорт коттеджа 96 м2">
+        <div class="cap"><strong>Паспорт коттеджа 96 м2</strong><span>Планировка и комплектации</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/zavidovo-genplan.png', 'Архивный генплан посёлка (шифр 0998-ПП)')">
+        <img src="assets/zavidovo-genplan.png" alt="Генплан 0998-ПП">
+        <div class="cap"><strong>Генплан 540 участков (0998-ПП)</strong><span>Исходная схема нарезки и дорог</span></div>
+      </div>
+      <div class="doc-card" onclick="openModal('assets/zavidovo-map.png', 'Карта расположения (р. Рукавец и Азарниковское вдхр.)')">
+        <img src="assets/zavidovo-map.png" alt="Карта расположения">
+        <div class="cap"><strong>Карта локации и границ</strong><span>600 м до Азарниковского вдхр.</span></div>
+      </div>
+    </div>
+
+    <button class="acc-btn" onclick="toggleAcc('acc1')">
+      <span>📄 Развернуть реестр 540 земельных участков (Приложение № 1, 956 297 м2, кадастр 404,34 млн ₽)</span>
+      <span>▼</span>
+    </button>
+    <div class="acc-body" id="acc1">
+      <table class="xl" style="min-width:500px;">
+        <thead><tr><th>Кадастровый номер / Диапазон</th><th class="num">Кол-во</th><th class="num">Площадь, м2</th><th class="num">Кадастровая ст-ть, ₽</th><th>Назначение в проекте</th></tr></thead>
+        <tbody>
+          <tr><td>69:10:0000027:965 - :1376, :1378 - :1438, :1440 - :1504</td><td class="num">537</td><td class="num">791 138</td><td class="num">371 612 699,98</td><td>525 жилых коттеджей + 12 прибрежных участков под СПА-шале</td></tr>
+          <tr><td>69:10:0000027:1377</td><td class="num">1</td><td class="num">11 059</td><td class="num">3 508 467,75</td><td>Детский сад на 80 мест + ТЦ с кафе (800 м2) + спортплощадка</td></tr>
+          <tr><td>69:10:0000027:1439</td><td class="num">1</td><td class="num">6 356</td><td class="num">2 264 579,24</td><td>Инженерный узел: ВЗУ (3 скважины), КПП, гостевая парковка</td></tr>
+          <tr><td>69:10:0000027:1442</td><td class="num">1</td><td class="num">147 744</td><td class="num">28 842 583,68</td><td>Улично-дорожная сеть (13 км проездов) и коридоры инженерных сетей</td></tr>
+          <tr class="total"><td>ИТОГО ПО РЕЕСТРУ</td><td class="num">540</td><td class="num">956 297</td><td class="num">404 340 168,45</td><td>Единый контур 95,6297 га (Калининский окр., Завидово)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10. ИТОГОВЫЙ ВЫВОД О ЦЕЛЕСООБРАЗНОСТИ (БЕЗ РИСКОВ) (DARK) -->
+<section class="sec sec-dark" id="summary">
+  <div class="inner">
+    <div class="sec-head">
+      <h2>10. Итоговое резюме: целесообразность проекта на фактах и цифрах</h2>
+      <span class="tag">Вывод для инвестора</span>
+    </div>
+    <div class="lead-prose">
+      <strong>Главный вывод:</strong> проект «Завидово - Перхурово» полностью готов к немедленному запуску. За последние месяцы проведена колоссальная подготовительная работа: собраны все документы, согласована земля, технологии и подрядчики - всё стоит на стартовой линии и ждёт только команды к старту. Проект несёт тройную выгоду: <strong>финансовую</strong> (возврат вложенных <strong>3 008,21 млн ₽</strong> и распределение чистой прибыли <strong>+1 212,74 млн ₽ (+40,3%)</strong> в процентном соотношении согласно контракту между инвестором и МПО «Народное Содружество»), <strong>социальную для людей и страны</strong> (525 экологичных домов из российской берёзы, детский сад на 80 мест, десятки рабочих мест и развитие кластера Завидово) и <strong>надёжную отдачу для всех участников</strong>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Подтверждённый актив и локация</h3>
+        <p>95,63 га земель населённых пунктов на 540 КН, 600 м до Азарниковского вдхр., 12-15 минут до М-11 и будущей станции ВСМ «Новая Тверь». Рыночная оценка земли 1,497 млрд ₽ (156,5 тыс./сотка) соответствует реальным сделкам в организованных посёлках Завидово</p>
+      </div>
+      <div class="card">
+        <h3>2. Мощный продукт и СПА-драйвер</h3>
+        <p>Линейка из 4 форматов домов (65-160 м2) + банный СПА с тёплым бассейном, прокатом скутеров и снегоходов, 20 эко-шале, детсад на 80 мест и ТЦ обеспечивают высокий спрос по ипотеке, за наличные и по программам МПО («Народное Содружество»)</p>
+      </div>
+      <div class="card">
+        <h3>3. Прозрачная экономика и СРО-контроль</h3>
+        <p>Выручка за 3 года - <strong>6,552 млрд ₽</strong>. Все строительные и сетевые работы ведут лицензированные компании с допусками СРО, а итоговый денежный поток к распределению составляет <strong>4,221 млрд ₽</strong> при марже стройки 54,4%</p>
+      </div>
+    </div>
+
+    <div class="lead-prose" style="margin-top:20px; border-left:5px solid #93c5fd; background:rgba(29, 78, 216, 0.24); padding:22px 24px;">
+      <strong style="font-size:17px; display:block; margin-bottom:16px; color:#ffffff;">Почему решение и запуск необходимы сейчас (декабрь 2026 - первая рабочая неделя января 2027):</strong>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="background:rgba(15, 23, 42, 0.55); border:1px solid rgba(147, 197, 253, 0.35); border-radius:8px; padding:12px 16px;">
+          <strong style="color:#93c5fd; font-size:15px; display:block; margin-bottom:4px;">1. Зафиксированы земля и преддоговорённости</strong>
+          26 декабря 2026 г. подписан предварительный договор № ИФ-МПО/26.12.26/01 с собственником 540 участков Соколовым А.Н., собраны 540 выписок ЕГРН и 275 кадастровых паспортов, согласован вход в МПО («Народное Содружество»)
+        </div>
+        <div style="background:rgba(15, 23, 42, 0.55); border:1px solid rgba(147, 197, 253, 0.35); border-radius:8px; padding:12px 16px;">
+          <strong style="color:#93c5fd; font-size:15px; display:block; margin-bottom:4px;">2. Прозрачность и полная документальная готовность</strong>
+          Управляющая структура МПО («Народное Содружество», ОГРН 1097746346268), действующий сертификат МБК № РОСС RU.МЛ10.Н01363, сертификат поставщика фанеры ООО «Плитвуд», договор № 69132901 и проект сетей ООО «Тверьоблстрой»
+        </div>
+        <div style="background:rgba(15, 23, 42, 0.55); border:1px solid rgba(147, 197, 253, 0.35); border-radius:8px; padding:12px 16px;">
+          <strong style="color:#93c5fd; font-size:15px; display:block; margin-bottom:4px;">3. Готовность подрядчиков и фиксация цен 2026 года</strong>
+          На преддоговорённостях готовы СРО-генподрядчик (6 бригад, фундаменты, сети) и производственная квота завода МБК. Подписание в декабре-январе фиксирует себестоимость до весеннего подорожания фанеры и металла (+8-15%)
+        </div>
+        <div style="background:rgba(15, 23, 42, 0.55); border:1px solid rgba(147, 197, 253, 0.35); border-radius:8px; padding:12px 16px;">
+          <strong style="color:#93c5fd; font-size:15px; display:block; margin-bottom:4px;">4. Сезонное окно и минимальные отступления от графика</strong>
+          Старт в январе 2027 позволяет пройти ППТ, ТУ и бурение ВЗУ зимой-весной, чтобы к пику летнего спроса 2027 открыть шоу-улицу и продажи 1-й очереди без потери целого строительного года
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="imgModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕ Закрыть</button>
+    <h3 id="modalTitle" style="margin-bottom:10px; color:#0f172a;"></h3>
+    <img id="modalImg" src="" alt="">
+    <div id="modalPlanBox" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+function openModal(src, title) {
+  document.getElementById('modalImg').style.display = 'block';
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modalPlanBox').style.display = 'none';
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('imgModal').classList.add('open');
+}
+
+const plans = {
+  '65': {
+    title: 'Примерная планировка коттеджа «Компакт 65» (65 м2 · 6,5 × 10 м)',
+    dims: 'Габариты 6,5 × 10,0 м · 1 этаж · Терраса 12 м2 · Цена с участком и сетями: 8,40 млн ₽',
+    svg: `<svg viewBox="0 0 600 340" style="width:100%;max-width:620px;background:#f8fafc;border:1.5px solid #1e3a8a;border-radius:8px;">
+      <rect x="20" y="20" width="560" height="230" fill="#fff" stroke="#0f172a" stroke-width="5"/>
+      <rect x="20" y="250" width="560" height="70" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="300" y1="20" x2="300" y2="250" stroke="#0f172a" stroke-width="4"/>
+      <line x1="300" y1="135" x2="580" y2="135" stroke="#0f172a" stroke-width="3"/>
+      <line x1="160" y1="20" x2="160" y2="130" stroke="#0f172a" stroke-width="3"/>
+      <line x1="20" y1="130" x2="160" y2="130" stroke="#0f172a" stroke-width="3"/>
+      <text x="90" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Прихожая + Котельная</text>
+      <text x="90" y="95" text-anchor="middle" font-size="12" fill="#475569">9,5 м2</text>
+      <text x="90" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Санузел</text>
+      <text x="90" y="215" text-anchor="middle" font-size="12" fill="#475569">5,5 м2</text>
+      <text x="230" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Кухня-гостиная</text>
+      <text x="230" y="160" text-anchor="middle" font-size="12" fill="#475569">21,0 м2</text>
+      <text x="440" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 1</text>
+      <text x="440" y="98" text-anchor="middle" font-size="12" fill="#475569">10,5 м2</text>
+      <text x="440" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 2</text>
+      <text x="440" y="212" text-anchor="middle" font-size="12" fill="#475569">10,5 м2</text>
+      <text x="300" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Открытая деревянная терраса · 12,0 м2</text>
+    </svg>`
+  },
+  '96': {
+    title: 'Планировка базового коттеджа «Стандарт 96» (96 м2 · 7,5 × 10,8 м)',
+    dims: 'Габариты 7,5 × 10,8 м · 1 этаж · Терраса 15,4 м2 + Крыльцо 2,3 м2 · Цена с участком: 10,60 млн ₽',
+    svg: `<svg viewBox="0 0 640 360" style="width:100%;max-width:640px;background:#f8fafc;border:1.5px solid #1e3a8a;border-radius:8px;">
+      <rect x="20" y="20" width="600" height="250" fill="#fff" stroke="#0f172a" stroke-width="5"/>
+      <rect x="20" y="270" width="400" height="72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4"/>
+      <rect x="440" y="270" width="140" height="45" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <line x1="250" y1="20" x2="250" y2="270" stroke="#0f172a" stroke-width="4"/>
+      <line x1="250" y1="145" x2="620" y2="145" stroke="#0f172a" stroke-width="3"/>
+      <line x1="435" y1="20" x2="435" y2="270" stroke="#0f172a" stroke-width="3"/>
+      <text x="135" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Кухня-гостиная</text>
+      <text x="135" y="157" text-anchor="middle" font-size="13" fill="#475569">23,4 м2 (панорамные окна)</text>
+      <text x="342" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 1</text>
+      <text x="342" y="100" text-anchor="middle" font-size="12" fill="#475569">10,9 м2</text>
+      <text x="342" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 2</text>
+      <text x="342" y="225" text-anchor="middle" font-size="12" fill="#475569">10,6 м2</text>
+      <text x="527" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Ванная + Уборная</text>
+      <text x="527" y="100" text-anchor="middle" font-size="12" fill="#475569">7,4 м2</text>
+      <text x="527" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Котельная + Холл</text>
+      <text x="527" y="225" text-anchor="middle" font-size="12" fill="#475569">7,6 м2 + 8,2 м2</text>
+      <text x="220" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Терраса · 15,4 м2</text>
+      <text x="510" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Крыльцо 2,3 м2</text>
+    </svg>`
+  },
+  '130': {
+    title: 'Примерная планировка коттеджа «Семейный 130» (130 м2 · 9,0 × 13,5 м)',
+    dims: 'Габариты 9,0 × 13,5 м · 1 этаж · 3 спальни, 2 санузла, терраса 20 м2 · Цена с участком: 13,80 млн ₽',
+    svg: `<svg viewBox="0 0 660 370" style="width:100%;max-width:660px;background:#f8fafc;border:1.5px solid #1e3a8a;border-radius:8px;">
+      <rect x="20" y="20" width="620" height="260" fill="#fff" stroke="#0f172a" stroke-width="5"/>
+      <rect x="20" y="280" width="620" height="70" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="260" y1="20" x2="260" y2="280" stroke="#0f172a" stroke-width="4"/>
+      <line x1="450" y1="20" x2="450" y2="280" stroke="#0f172a" stroke-width="3"/>
+      <line x1="260" y1="150" x2="640" y2="150" stroke="#0f172a" stroke-width="3"/>
+      <line x1="20" y1="100" x2="260" y2="100" stroke="#0f172a" stroke-width="3"/>
+      <text x="140" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Котельная + 2 С/У + Гардероб</text>
+      <text x="140" y="80" text-anchor="middle" font-size="12" fill="#475569">19,5 м2</text>
+      <text x="140" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Кухня-гостиная</text>
+      <text x="140" y="212" text-anchor="middle" font-size="13" fill="#475569">34,0 м2</text>
+      <text x="355" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Мастер-спальня</text>
+      <text x="355" y="105" text-anchor="middle" font-size="12" fill="#475569">16,5 м2</text>
+      <text x="545" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 2</text>
+      <text x="545" y="105" text-anchor="middle" font-size="12" fill="#475569">13,0 м2</text>
+      <text x="355" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 3 / Кабинет</text>
+      <text x="355" y="235" text-anchor="middle" font-size="12" fill="#475569">13,0 м2</text>
+      <text x="545" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Холл и Прихожая</text>
+      <text x="545" y="235" text-anchor="middle" font-size="12" fill="#475569">14,0 м2</text>
+      <text x="330" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Крытая терраса с видом на участок · 20,0 м2</text>
+    </svg>`
+  },
+  '160': {
+    title: 'Примерная планировка коттеджа «Видовой у воды 160» (160 м2 · 10,5 × 14,5 м)',
+    dims: 'Габариты 10,5 × 14,5 м · Панорамное остекление на реку · 4 спальни, сауна, терраса 26 м2 · 17,50 млн ₽',
+    svg: `<svg viewBox="0 0 680 380" style="width:100%;max-width:680px;background:#f8fafc;border:1.5px solid #1e3a8a;border-radius:8px;">
+      <rect x="20" y="20" width="640" height="270" fill="#fff" stroke="#0f172a" stroke-width="5"/>
+      <rect x="20" y="290" width="640" height="72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4"/>
+      <line x1="280" y1="20" x2="280" y2="290" stroke="#0f172a" stroke-width="4"/>
+      <line x1="470" y1="20" x2="470" y2="290" stroke="#0f172a" stroke-width="3"/>
+      <line x1="280" y1="155" x2="660" y2="155" stroke="#0f172a" stroke-width="3"/>
+      <line x1="20" y1="115" x2="280" y2="115" stroke="#0f172a" stroke-width="3"/>
+      <text x="150" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Сауна + 2 С/У + Котельная</text>
+      <text x="150" y="85" text-anchor="middle" font-size="12" fill="#475569">24,0 м2</text>
+      <text x="150" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Гостиная (второй свет)</text>
+      <text x="150" y="222" text-anchor="middle" font-size="13" fill="#475569">42,0 м2</text>
+      <text x="375" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Мастер-спальня</text>
+      <text x="375" y="105" text-anchor="middle" font-size="12" fill="#475569">18,5 м2</text>
+      <text x="565" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 2</text>
+      <text x="565" y="105" text-anchor="middle" font-size="12" fill="#475569">14,0 м2</text>
+      <text x="375" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 3</text>
+      <text x="375" y="240" text-anchor="middle" font-size="12" fill="#475569">14,0 м2</text>
+      <text x="565" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Спальня 4 / Кабинет</text>
+      <text x="565" y="240" text-anchor="middle" font-size="12" fill="#475569">14,5 м2 + холл 7 м2</text>
+      <text x="340" y="332" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Панорамная терраса к р. Рукавец · 26,0 м2</text>
+    </svg>`
+  }
+};
+
+const planImgs = {
+  '65': 'assets/render-house-65.jpg?v=3',
+  '96': 'assets/render-cottage.jpg?v=3',
+  '130': 'assets/render-house-130.jpg?v=3',
+  '160': 'assets/render-house-160.jpg'
+};
+
+function openPlanModal(type) {
+  const p = plans[type];
+  document.getElementById('modalImg').style.display = 'none';
+  const box = document.getElementById('modalPlanBox');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <p style="font-size:13.5px; color:#334155; margin-bottom:10px;">${p.dims} · <em>Базовый ориентир (архитектура, этажность и планировка меняются по индивидуальному проекту)</em></p>
+    <div class="plan-modal-grid">
+      <img src="${planImgs[type]}" alt="Внешний вид коттеджа ${type} м2" style="width:100%; max-height:240px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1;">
+      <div style="font-size:13px; color:#334155; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #cbd5e1;">
+        <strong style="color:#0f172a;">Конструктив МБК:</strong><br>
+        • Свайный или ленточный фундамент (2-3 дня)<br>
+        • Берёзовая фанера класса Е 0,5 (18-25 мм)<br>
+        • Утепление целлюлозой (без мостиков холода)<br>
+        • Любой фасад (брус, планкен, камень, сканди)<br>
+        • Индивидуальная планировка, до 6 этажей, ЛОС
+      </div>
+    </div>
+    <div style="text-align:center;">${p.svg}</div>
+  `;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('imgModal').classList.add('open');
+}
+
+const rmDetails = {
+  1: {
+    title: 'Шаг 0 - Шаг 1 · Вход в МПО («Народное Содружество»), передача 540 участков и возврат пая (Кв.1 2027)',
+    body: `<p><strong>Суть этапа:</strong> проект стартует с юридической консолидации земельного банка площадью 95,6297 га (540 размежёванных участков с кадастровыми номерами 69:10:0000027:965 - :1504) под единым управлением МПО («Народное Содружество»).</p>
+    <p><strong>Зачем и почему именно так:</strong> собственник земли вступает в пайщики МПО и передаёт весь массив как паевой взнос, после чего получает возврат ранее полученного пая в размере оценочной рыночной стоимости <strong>1 496 660 971 ₽</strong> (156,5 тыс. ₽/сотка). Это позволяет сразу закрепить весь актив за проектом без дробления на десятки мелких сделок и немедленно запустить инженерные изыскания.</p>
+    <p><strong>Расчёты и результат этапа:</strong> в 1-м квартале 2027 года финансируется вход в землю (1 496,7 млн ₽), топосъёмка и геология всего массива (14,2 млн ₽), переоформление договора энергоснабжения № 69132901 (139 кВт) и подача заявки в МРСК «Тверьэнерго» на расширение мощности на +2,0 МВт (18,4 млн ₽), а также ФОТ управляющей команды и старт маркетинга (12,0 млн ₽).</p>`
+  },
+  2: {
+    title: 'Шаг 2 · Инженерные коммуникации, ППТ/ВРИ и параллельный заказ конструкций МБК (Кв.2-3 2027)',
+    body: `<p><strong>Суть этапа:</strong> перед тем как выводить на площадку массовую застройку, посёлок получает полноценную инженерную основу - электричество, воду, газ и дороги. Дома без централизованных сетей в проект не закладываются.</p>
+    <p><strong>Как соединяются работы:</strong> во 2-м квартале утверждается проект планировки территории (ППТ/ПМТ - 16,2 млн ₽) и проводится смена ВРИ 15 инфраструктурных участков (:1377 под ДОО и ТЦ, :1439 под ВЗУ, :1442 под дороги и 12 береговых участков под СПА-шале - 8,0 млн ₽). Одновременно СРО-подрядчики бурят 3 артезианские скважины (70,0 млн ₽), монтируют 5 трансформаторных подстанций БКТП по 400 кВА (120,0 млн ₽), отсыпают 13 км проездов (134,5 млн ₽) и тянут распределительный газопровод с 2 ГРПШ (94,2 млн ₽).</p>
+    <p><strong>Параллельный заказ МБК:</strong> не дожидаясь окончания прокладки всех сетей, размещается заказ на заводе МБК и возводятся первые <strong>10 пилотных шоу-домов</strong> (49,0 млн ₽) для открытия витрины продаж уже к лету 2027 года.</p>`
+  },
+  3: {
+    title: 'Шаг 3 · Поэтапная застройка Очередей 1А, 1Б и 2 (355 участков) и старт продаж (Кв.3 2027 - Кв.4 2028)',
+    body: `<p><strong>Суть этапа:</strong> на подготовленную дорожную и сетевую базу выходят 6 монтажных бригад (24 монтажника + 3 прораба) под управлением генподрядчика с допуском СРО. Фундаментные бригады закручивают свайные поля за 2 дня с опережением на 2 недели до поставки панелей.</p>
+    <p><strong>Какие участки строятся:</strong> сначала осваивается въездная зона <strong>Очереди 1А</strong> (65 участков, КН :965 - :1029), затем центральный квартал <strong>Очереди 1Б</strong> (115 участков, КН :1030 - :1144), а со 2-го квартала 2028 года полностью за счёт выручки от продаж запускается <strong>Очередь 2</strong> (175 участков, КН :1145 - :1319).</p>
+    <p><strong>Экономика этапа:</strong> темп ввода составляет 15-18 готовых домов в месяц (цикл одного дома: 26-40 дней). К концу 2028 года продано уже <strong>293 коттеджа</strong>, накопленная выручка достигает 3,61 млрд ₽, а стройка полностью переходит на самофинансирование.</p>`
+  },
+  4: {
+    title: 'Шаг 4 · Банный СПА-комплекс с тёплым бассейном, прокатом и 20 эко-шале у воды (Кв.1-2 2028)',
+    body: `<p><strong>Суть этапа:</strong> возведение ключевого курортного якоря проекта на прибрежной линии у р. Рукавец - банного СПА-центра (650 м2 МБК), круглогодичного подогреваемого открытого бассейна, горячих чанов, пирса с прокатом техники (гидроциклы, водные лыжи, сапы, зимой - снегоходы и падел-корт) и 20 арендных эко-шале по 65 м2.</p>
+    <p><strong>Зачем это проекту:</strong> СПА-комплекс превращает посёлок из обычной загородной застройки в уникальный жилищно-курортный кластер, что поднимает рыночную цену всех 525 коттеджей на <strong>+15-20%</strong> и ускоряет продажи семьям и инвесторам из Москвы.</p>
+    <p><strong>Расчёты:</strong> общий CAPEX СПА-кластера составляет <strong>149,5 млн ₽</strong> (58 млн СПА и бассейн + 14,5 млн пирс и прокат + 77 млн шале). За 2028-2029 гг. комплекс приносит 62,0 млн ₽ от аренды и продаётся как готовый арендный бизнес за 216,0 млн ₽ (итого 278,0 млн ₽ выручки, +128,5 млн ₽ прямой прибыли).</p>`
+  },
+  5: {
+    title: 'Этап 5 · Ввод, оснащение и лицензирование детского сада (80 м.) и ТЦ (Кв.3 2028 - Кв.1 2029)',
+    body: `<p><strong>Суть этапа:</strong> на участке КН 69:10:0000027:1377 (1,11 га) завершается строительство и вводятся в эксплуатацию современный торгово-сервисный центр (800 м2, металлокаркас с панорамными витражами, керамогранитом, маркетом, аптекой и кафе) и капитальный 2-этажный детский сад на 80 мест (950 м2, монолитно-каркасное здание из газобетона, класс конструктивной пожарной опасности С0 по СП 252.1325800 с прогулочной территорией 0,35 га).</p>
+    <p><strong>Организация и лицензирование ДОО (доп. 3-4 месяца после стройки):</strong> ввод детского сада требует не только коробки, но и полного допуска к работе с детьми. В графике и смете заложены: монтаж пищеблока полного цикла, медосмотры и набор штата, закупка сертифицированной мебели и оборудования, получение санитарно-эпидемиологического заключения Роспотребнадзора (СанПиН), заключения МЧС о пожарной безопасности и бессрочной лицензии Министерства образования Тверской области по 273-ФЗ.</p>
+    <p><strong>Расчёты:</strong> общий бюджет ДОО составляет <strong>86,5 млн ₽</strong> (64,5 млн ₽ - здание, инженерные сети и благоустройство + 22,0 млн ₽ - пищеблок, оснащение, надзорные согласования, лицензирование и запуск оператора), бюджет ТЦ с кафе - <strong>52,2 млн ₽</strong> (капитализация и аренда ТЦ приносят 162,0 млн ₽ выручки за период проекта).</p>`
+  },
+  6: {
+    title: 'Финиш · Очередь 3 (170 прибрежных участков), 525 домов и +1,213 млрд ₽ прибыли (Кв.1-4 2029)',
+    body: `<p><strong>Суть этапа:</strong> в 2029 году осваивается финальный и самый маржинальный массив - <strong>Очередь 3</strong> (170 участков, КН :1320 - :1376, :1378 - :1438, :1440 - :1504), включая 50 премиальных видовых коттеджей по 160 м2 на первой линии у воды по цене 17,50 млн ₽.</p>
+    <p><strong>Итоговая экономика 36 месяцев:</strong> завершается реализация всех 525 жилых домов (6 112,0 млн ₽) и коммерческих объектов СПА и ТЦ (440,0 млн ₽). Совокупная выручка проекта достигает <strong>6 552,00 млн ₽</strong>.</p>
+    <p><strong>Результат проекта:</strong> уже во 2-м квартале 2029 года накопленный денежный поток выходит в уверенный плюс (+398,9 млн ₽), а к декабрю 2029 года инвестор полностью возвращает вложенные <strong>3 008,21 млн ₽</strong>. Совокупная чистая прибыль проекта <strong>+1 212,74 млн ₽ (ROI +40,3%)</strong> распределяется в процентном соотношении согласно контракту между инвестором и управляющей компанией МПО («Народное Содружество»).</p>`
+  }
+};
+
+function openRoadmapModal(step) {
+  const d = rmDetails[step];
+  document.getElementById('modalImg').style.display = 'none';
+  const box = document.getElementById('modalPlanBox');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="font-size:14.5px; line-height:1.65; color:#1e293b; display:flex; flex-direction:column; gap:10px;">${d.body}</div>`;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('imgModal').classList.add('open');
+}
+function closeModal() { document.getElementById('imgModal').classList.remove('open'); }
+function toggleAcc(id) { document.getElementById(id).classList.toggle('open'); }
+
+function toggleGroup(cls, btn) {
+  const rows = document.querySelectorAll('.' + cls);
+  const isOpen = rows[0].style.display !== 'none';
+  rows.forEach(r => r.style.display = isOpen ? 'none' : 'table-row');
+  btn.innerHTML = isOpen ? '<span class="arr">▶</span>+' : '<span class="arr">▼</span>-';
+}
+function toggleAllGroups(open) {
+  document.querySelectorAll('.sub-row').forEach(r => r.style.display = open ? 'table-row' : 'none');
+  document.querySelectorAll('.plus-btn').forEach(b => b.innerHTML = open ? '<span class="arr">▼</span>-' : '<span class="arr">▶</span>+');
+}
+
+// CSS-GRID GANTT (12 Quarters = 36 Months)
+const kg = document.getElementById('kg-gantt');
+const qLabels = [
+  ['2027','Кв.1'],['2027','Кв.2'],['2027','Кв.3'],['2027','Кв.4'],
+  ['2028','Кв.1'],['2028','Кв.2'],['2028','Кв.3'],['2028','Кв.4'],
+  ['2029','Кв.1'],['2029','Кв.2'],['2029','Кв.3'],['2029','Кв.4']
+];
+let gHtml = `<div class="kg-hd" style="text-align:left;padding-left:12px;"><b>Направление / Поток работ</b></div>`;
+qLabels.forEach(([y, q], i) => {
+  gHtml += `<div class="kg-hd" id="qh_${i+1}"><span>${y}</span><br><b>${q}</b></div>`;
+});
+
+const rows = [
+  ['Шаг 0-1: МПО и Земля (540 КН)', '#1e3a8a', [
+    [1,1,'Шаг 0: Пай 540 КН → Шаг 1: Возврат 1,497 млрд', 0, '<p><strong>Суть этапа:</strong> вступление собственника Соколова А.Н. в пайщики МПО («Народное Содружество»), передача 540 размежёванных участков (95,6297 га, КН 69:10:0000027:965 - :1504) в качестве паевого актива и возврат ранее полученного пая в размере <strong>1 496 660 971 ₽</strong>.</p><p><strong>Работы:</strong> юридическое оформление в МПО (ОГРН 1097746346268), топосъёмка и геология всего массива (14,2 млн ₽), переоформление договора МРСК № 69132901 (139 кВт) и подача заявки на +2,0 МВт (18,4 млн ₽).</p>'],
+    [2,2,'ППТ и смена ВРИ 15 уч.', 1, '<p><strong>Суть этапа:</strong> разработка и утверждение проекта планировки и межевания территории (ППТ/ПМТ - 16,2 млн ₽) с выделением общественных, дорожных и рекреационных зон.</p><p><strong>Работы:</strong> перевод ВРИ 15 участков (8,0 млн ₽): :1377 под детский сад и ТЦ, :1439 под водозаборный узел (ВЗУ), :1442 (14,77 га) под дороги и 12 береговых участков под СПА-шале.</p>']
+  ]],
+  ['Шаг 2: Коммуникации (Эл., Вода, Газ, Дороги)', '#334155', [
+    [1,2,'ТУ +2 МВт, 3 скв. ВЗУ', 0, '<p><strong>Электроэнергия (148,4 млн ₽ всего):</strong> получение ТУ МРСК «Тверьэнерго» на +2,0 МВт (итого 2,15 МВт), проектирование трасс 10/0,4 кВ.</p><p><strong>Водоснабжение (112,7 млн ₽ всего):</strong> бурение 3 артезианских скважин (70 млн ₽) на уч. :1439 и начало отсыпки 13 км дорог на уч. :1442.</p>'],
+    [3,6,'5 БКТП, водопровод, газ (2 ГРПШ), КПП', 1, '<p><strong>Полный ввод сетей:</strong> монтаж 5 подстанций БКТП по 400 кВА и уличной сети 0,4 кВ (120 млн ₽), станция водоподготовки ВЗУ и магистральный водопровод (42,7 млн ₽), ТУ на газ + 2 ГРПШ + распределительный газопровод (94,2 млн ₽), завершение 13 км дорог, КПП, освещения и периметра (164,5 млн ₽).</p>']
+  ]],
+  ['Шаг 3.1: Очередь 1А (65 уч. :965-:1029)', '#1d4ed8', [
+    [2,3,'10 шоу + 55 домов (15К / 30С / 10Сем)', 1, '<p><strong>Участки:</strong> въездная группа КН 69:10:0000027:965 - :1029 (65 участков).</p><p><strong>Состав стройки:</strong> сначала возводится выставочная улица из 10 пилотных шоу-домов (49,0 млн ₽), затем первые 55 жилых домов (15 Компакт 65, 30 Стандарт 96, 10 Семейный 130). Монтаж ведут 6 СРО-бригад с опережающим устройством свайных фундаментов за 2 дня.</p>']
+  ]],
+  ['Шаг 3.2: Очередь 1Б (115 уч. :1030-:1144)', '#2563eb', [
+    [4,5,'115 домов (25К / 60С / 30Сем)', 1, '<p><strong>Участки:</strong> центральный квартал массива КН 69:10:0000027:1030 - :1144 (115 участков).</p><p><strong>Состав и ритм:</strong> 25 Компакт 65 + 60 Стандарт 96 + 30 Семейный 130. Завод МБК выпускает комплекты за 5-10 дней, цикл сборки дома под «Вайтбокс+» с тёплым полом и ЛОС - 26-40 дней, темп посёлка 17-18 домов в месяц.</p>']
+  ]],
+  ['Шаг 3.3: Очередь 2 (175 уч. :1145-:1319)', '#0369a1', [
+    [6,8,'175 домов (30К / 95С / 50Сем) с оборота', 1, '<p><strong>Участки:</strong> восточный и северный кварталы КН 69:10:0000027:1145 - :1319 (175 участков).</p><p><strong>Финансирование и объём:</strong> 30 Компакт 65 + 95 Стандарт 96 + 50 Семейный 130. Полностью финансируются из текущей выручки от продаж без привлечения дополнительных средств инвестора.</p>']
+  ]],
+  ['Шаг 3.4: Очередь 3 (170 уч. :1320-:1504)', '#0284c7', [
+    [9,12,'170 домов (вкл. 50 Видовых 160 у воды)', 1, '<p><strong>Участки:</strong> прибрежный и финальный массив КН 69:10:0000027:1320 - :1376, :1378 - :1438, :1440 - :1504 (170 участков).</p><p><strong>Состав:</strong> 20 Компакт 65 + 75 Стандарт 96 + 35 Семейный 130 + <strong>50 премиальных Видовых коттеджей 160 м2</strong> на первой линии у р. Рукавец (по 17,50 млн ₽). Полное завершение всех 525 жилых домов.</p>']
+  ]],
+  ['Шаг 4: СПА-комплекс + Бассейн + 20 Шале', '#4338ca', [
+    [3,4,'Стройка СПА, бассейна, пирса и шале', 0, '<p><strong>Инвестиции (149,5 млн ₽):</strong> здание банного СПА 650 м2 с 4 парными, хаммамом, купелями и круглогодичным подогреваемым открытым бассейном (58,0 млн ₽), пирс на р. Рукавец + скутеры, водные лыжи, сапы, снегоходы, падел-корт (14,5 млн ₽) и 20 модульных эко-шале по 65 м2 (77,0 млн ₽).</p>'],
+    [5,12,'Работа СПА-курорта и ГАБ (278 млн)', 1, '<p><strong>Экономика:</strong> посуточная аренда шале (12-18 тыс. ₽/сут), посещение СПА и прокат техники дают 62,0 млн ₽ выручки в 2028-2029 гг., а продажа раскрученного комплекса как готового арендного бизнеса (ГАБ) приносит 216,0 млн ₽ (итого 278,0 млн ₽ выручки, +128,5 млн ₽ прямой прибыли + рост цены всех 525 коттеджей на +15-20%).</p>']
+  ]],
+  ['Детсад (80 м.) и ТЦ (уч. :1377)', '#0f766e', [
+    [3,4,'Коробки ДОО и ТЦ', 0, '<p><strong>Участок КН 69:10:0000027:1377 (1,11 га):</strong> возведение монолитно-каркасного здания детского сада (950 м2, класс пожарной безопасности С0 по СП 252, участок 0,35 га) и металлокаркасного павильона торгово-сервисного центра с витражным остеклением и кафе (800 м2).</p>'],
+    [5,7,'Инженерия, ТЦ и оснащение ДОО', 0, '<p><strong>Стройка и подготовка к лицензии:</strong> ввод ТЦ (800 м2, 52,2 млн ₽), отделка и инженерия здания ДОО (64,5 млн ₽), поставка и монтаж пищеблока, мебели, игровых площадок и подбор оператора/персонала.</p>'],
+    [7,9,'СанПиН, МЧС, лицензия ДОО и запуск', 1, '<p><strong>Организация, лицензирование и экономика:</strong> 22,0 млн ₽ и +3-4 месяца заложены на заключения Роспотребнадзора (СанПиН) и МЧС, получение образовательной лицензии по 273-ФЗ и запуск ДОО к Кв.1 2029. Капитализация и аренда ТЦ приносят 162,0 млн ₽ выручки, а лицензированный детсад обеспечивает максимальную ликвидность коттеджей для семейной ипотеки.</p>']
+  ]],
+  ['Продажи и Финансовый итог', '#047857', [
+    [3,6,'Старт продаж (100%, ипотека, МПО)', 0, '<p><strong>Механика и темп:</strong> открываются продажи физлицам всеми способами (100% оплата, банковская ипотека, рассрочка, программы МПО). За Кв.3 2027 - Кв.2 2028 реализуются первые 163 коттеджа на сумму 1,97 млрд ₽.</p>'],
+    [7,12,'Полный итог (6,552 млрд ₽ выручка)', 1, '<p><strong>Результат за 36 месяцев:</strong> реализованы все 525 коттеджей (6 112,0 млн ₽) + СПА-кластер и ТЦ (440,0 млн ₽) = <strong>6 552,0 млн ₽ выручки</strong>. В кассе проекта 4 220,9 млн ₽: инвестор полностью возвращает <strong>3 008,21 млн ₽</strong>, а чистая прибыль <strong>+1 212,74 млн ₽ (+40,3%)</strong> делится по контракту с МПО («Народное Содружество»).</p>']
+  ]]
+];
+
+rows.forEach(([name, col], rIdx) => {
+  gHtml += `<div class="kg-lbl"><i style="background:${col};"></i>${name}</div>`;
+  for (let q = 1; q <= 12; q++) {
+    gHtml += `<div class="kg-cell" data-q="${q}" style="grid-column:${q+1};grid-row:${rIdx+2};"></div>`;
+  }
+});
+kg.innerHTML = gHtml;
+
+rows.forEach(([, col, bars], idx) => {
+  bars.forEach(([s, e, txt, isEnd, desc]) => {
+    const el = document.createElement('div');
+    el.className = 'kg-bar' + (isEnd ? ' end-bar' : '');
+    el.style.gridColumn = `${s+1} / ${e+2}`;
+    el.style.gridRow = idx + 2;
+    el.style.background = col;
+    el.dataset.s = s; el.dataset.e = e;
+    el.textContent = txt;
+    el.onclick = () => {
+      document.getElementById('modalImg').style.display = 'none';
+      const box = document.getElementById('modalPlanBox');
+      box.style.display = 'block';
+      box.innerHTML = `<div style="font-size:14.5px; line-height:1.65; color:#1e293b; display:flex; flex-direction:column; gap:10px;">${desc}</div>`;
+      document.getElementById('modalTitle').textContent = `${txt} (Кв.${s} - Кв.${e})`;
+      document.getElementById('imgModal').classList.add('open');
+    };
+    kg.appendChild(el);
+  });
+});
+
+let playTimer = null; let curQ = 1;
+const qHouses = [0, 0, 18, 53, 103, 163, 228, 293, 355, 415, 470, 525];
+const qRev = [0, 0, 209, 616, 1228, 1972, 2784, 3609, 4387, 5139, 5845, 6552];
+
+function updateQFrame(q) {
+  document.querySelectorAll('.kg-hd.cur-q').forEach(x => x.classList.remove('cur-q'));
+  document.querySelectorAll('.kg-cell.cur-q').forEach(x => x.classList.remove('cur-q'));
+  document.querySelectorAll('.kg-bar.active-pulse').forEach(x => x.classList.remove('active-pulse'));
+
+  const hd = document.getElementById('qh_' + q);
+  if (hd) hd.classList.add('cur-q');
+  document.querySelectorAll(`.kg-cell[data-q="${q}"]`).forEach(c => c.classList.add('cur-q'));
+  document.querySelectorAll('.kg-bar').forEach(b => {
+    if (q >= parseInt(b.dataset.s) && q <= parseInt(b.dataset.e)) b.classList.add('active-pulse');
+  });
+  const [y, qn] = qLabels[q-1];
+  document.getElementById('liveQuarterPill').textContent = `${qn} ${y} (Мес. ${(q-1)*3+1}-${q*3})`;
+  document.getElementById('liveStats').textContent = `Введено и продано: ${qHouses[q-1]} / 525 домов · Накопленная выручка: ${qRev[q-1].toLocaleString('ru-RU')} млн ₽`;
+}
+
+function togglePlay() {
+  const btn = document.getElementById('playBtn');
+  if (playTimer) { clearInterval(playTimer); playTimer = null; btn.textContent = '▶ Проиграть 36 мес.'; return; }
+  btn.textContent = '⏸ Пауза';
+  updateQFrame(curQ);
+  playTimer = setInterval(() => {
+    curQ = curQ >= 12 ? 1 : curQ + 1;
+    updateQFrame(curQ);
+  }, 800);
+}
+togglePlay();
+
+// Наполняем скрытый печатный блок подробными этапами Дорожной карты
+(function buildPrintRoadmap() {
+  const container = document.getElementById('printRoadmapFull');
+  if (!container) return;
+  let html = '<h3 style="font-size:14px; color:#0f172a; margin:8px 0;">Подробная расшифровка всех этапов Дорожной карты (Шаг 0 - Финиш)</h3>';
+  Object.keys(rmDetails).forEach(k => {
+    const d = rmDetails[k];
+    html += `<div class="print-rm-item"><h4>${d.title}</h4>${d.body}</div>`;
+  });
+  container.innerHTML = html;
+})();
+
+function downloadFullPDF() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; document.getElementById('playBtn').textContent = '▶ Проиграть 36 мес.'; }
+  toggleAllGroups(true);
+  document.querySelectorAll('.acc-body').forEach(el => el.classList.add('open'));
+  setTimeout(() => window.print(), 120);
+}
+</script>
+</body>
+</html>
